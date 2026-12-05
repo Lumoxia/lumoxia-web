@@ -394,6 +394,7 @@ class Generated(unittest.TestCase):
                     after.pop(i - 1)
             after = self.undo_iap_changes(after, name)
             if name == "index":
+                after.remove(en["nav.story"])  # the Story link in the top bar
                 after = self.undo_store_changes(after)
                 before = remove_run(before, OLD_PILL)  # the "Coming soon, to iOS and Android" pill is gone
                 before = remove_run(before, [OLD_CONTACT_LEAD])  # the Contact lead sentence is gone
