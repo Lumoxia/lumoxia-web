@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PINNED_CODES = ["en", "fr", "es", "de", "ar", "zh", "it", "hi", "tl", "tr", "ru", "he", "pt", "ja", "ko"]
+PINNED_CODES = ["en", "fr", "es", "de", "ar", "zh", "it", "hi", "tl", "tr", "ru", "he", "pt", "ja", "ko", "cy"]
 # Site languages the app does not ship yet; drop a code from here once the app has it.
 PENDING_APP_CODES = {"tr", "ru", "he", "pt", "ja", "ko"}
 DASHES = ("—", "–")

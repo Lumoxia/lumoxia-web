@@ -1,7 +1,7 @@
 // Table test for assets/lang-detect.js. Run: node scripts/test_detect.js
 const detect = require('../assets/lang-detect.js');
 const assert = require('assert');
-const codes = ['en', 'fr', 'es', 'de', 'ar', 'zh', 'it', 'hi', 'tl', 'tr', 'ru', 'he', 'pt', 'ja', 'ko'];
+const codes = ['en', 'fr', 'es', 'de', 'ar', 'zh', 'it', 'hi', 'tl', 'tr', 'ru', 'he', 'pt', 'ja', 'ko', 'cy'];
 const t = (saved, search, prefs) => detect(saved, search, prefs, codes);
 const cases = [
   [[null, '', ['fr-CA']], { target: 'fr', save: null }],
@@ -21,6 +21,10 @@ const cases = [
   [[null, '', ['sv', 'de']], { target: 'de', save: null }],
   [[null, '', ['ja-JP']], { target: 'ja', save: null }],
   [[null, '', ['ko-KR']], { target: 'ko', save: null }],
+  [[null, '', ['cy']], { target: 'cy', save: null }],
+  [[null, '', ['cy-GB']], { target: 'cy', save: null }],
+  [[null, '?lang=cy', ['fr']], { target: 'cy', save: 'cy' }],
+  [[null, '', ['cy', 'en']], { target: 'cy', save: null }],
   [['es', '', ['fr']], { target: 'es', save: null }],
   [['en', '', ['fr']], { target: 'en', save: null }],
   [[null, '?lang=en', ['fr']], { target: 'en', save: 'en' }],
