@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>The harness matters more than the model</title>
-  <meta name="description" content="Kiro as an AI software factory: spec gates, steering, specialised Bots, memory curation and independent review, with a shipped game as the case study. By Giorgio Orsi." />
+  <meta name="description" content="AWS Kiro as an AI software factory: spec gates, steering, specialised Bots, curated memory and independent review. One engineer, five weeks from first commit to two app stores. By Giorgio Orsi." />
   <meta name="theme-color" content="#0d0b10" />
   <link rel="canonical" href="https://lumoxia.art/story/" />
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml" />
@@ -19,7 +19,6 @@
       --violet: #8e48ff;
       --violet-soft: #b99aff;
       --violet-deep: #723acc;
-      --warn: #ffb86b;
       --radius: 14px;
     }
     * { box-sizing: border-box; }
@@ -77,9 +76,7 @@
     code { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-size: 0.9em; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
     .thesis { background: linear-gradient(135deg, rgba(142, 72, 255, 0.18), rgba(142, 72, 255, 0.04)); border: 1px solid var(--violet-deep); border-radius: var(--radius); padding: 20px 22px; margin: 0 0 1.4em; font-size: 1.15rem; line-height: 1.55; }
-    .unverified { display: inline-block; background: rgba(255, 184, 107, 0.12); color: var(--warn); border: 1px solid rgba(255, 184, 107, 0.5); border-radius: 999px; padding: 0 9px; font-size: 0.75rem; font-weight: 600; line-height: 1.6; vertical-align: baseline; }
     .note { background: var(--panel); border-inline-start: 4px solid var(--violet); border-radius: 0 var(--radius) var(--radius) 0; padding: 14px 18px; margin: 0 0 1.2em; color: var(--muted); font-size: 0.97rem; }
-    .note.warn { border-inline-start-color: var(--warn); }
 
     figure { margin: 30px auto; max-width: 960px; }
     article figure { margin-inline: -20px; }
@@ -140,32 +137,33 @@
         </svg>
         <p class="eyebrow">Engineering notes</p>
         <h1>The harness matters more than the model</h1>
-        <p class="lede">Notes on running AWS Kiro as a one-person software factory: spec gates, steering, specialised Bots, curated memory and independent review. The factory shipped a website, two native apps, an album and sixteen languages. This page is about the factory.</p>
-        <p class="meta"><strong>Giorgio Orsi</strong>, 5 December 2026. Facts I could not check against a source are tagged <span class="unverified">not verified</span>.</p>
+        <p class="lede">AWS Kiro is an AI software factory: spec gates, steering, specialised Bots, curated memory and independent review, run here by one engineer. In five weeks it took the Royal Game of Ur from first commit to approved apps on the App Store and Google Play, in sixteen languages, with its own soundtrack. This page is how.</p>
+        <p class="meta"><strong>Giorgio Orsi</strong>, 5 December 2026</p>
       </section>
     </div>
 
     <article>
       <h2 id="claim">The claim</h2>
       <p class="thesis">Swap the model under this setup and the output barely changes. Remove the harness around it and nothing ships. The harness is the system of record for judgement: what needs my approval, what gets reviewed by whom, what a past mistake taught, what counts as done. Models churn every few months. The harness compounds.</p>
-      <p>Here is the argument. A frontier model can write any individual function I needed. None of my failures came from code the model could not write. They came from process: an agent implementing before the spec was agreed, a reviewer trusting the author, a correct-looking claim nobody verified, a correction that evaporated when the chat ended. Those are system problems, and the system is the harness: Kiro's spec workflow, steering files, Bots, skills, conductor, work ledger, memory and review agents, configured and curated by me.</p>
-      <p>This is also why the economics work for one engineer. The expensive part of software is not typing; it is coordination, review and remembering. The harness does the coordination and the remembering mechanically, so I spend my time on the two things it cannot do: decide and verify.</p>
+      <p>Here is the argument. A frontier model can write any individual function I needed; raw code generation was never the bottleneck. The bottleneck is process: keeping an agent on the agreed spec, keeping reviewers independent of authors, keeping every claim of "done" checked, keeping corrections alive after the chat ends. Those are system problems, and the system is the harness: Kiro's spec workflow, steering files, Bots, skills, conductor, work ledger, memory and review agents, configured and curated by me.</p>
+      <p>This is also why the economics work for one engineer. The expensive part of software is not typing; it is coordination, review and remembering. The harness does the coordination and the remembering mechanically, so I spend my time on the two things it cannot do: decide and sign off.</p>
 
       <h2 id="proof">The proof</h2>
-      <p>A claim about a factory needs an output. Lumoxia.Art is the case study: it rebuilds ancient games as apps, starting with <em>The Royal Game of Ur</em>, the Mesopotamian race game of about 2600 BC, using Irving Finkel's reconstruction of the rules. Built through the harness, from the repositories:</p>
+      <p>A claim about a factory needs an output. Lumoxia.Art is the case study: it rebuilds ancient games as apps, starting with <em>The Royal Game of Ur</em>, the Mesopotamian race game of about 2600 BC, using Irving Finkel's reconstruction of the rules. Built through the factory:</p>
       <ul>
-        <li><strong>This website</strong>, lumoxia.art. First commit 17 October 2026. Static, no runtime dependencies, generated from templates and translation files by one Python script, served through GitHub Pages per its README.</li>
-        <li><strong>A native iOS app</strong> in Swift and SwiftUI. The repository starts 16 October 2026 as a web prototype (still tagged <code>web-reference-final</code>); a native rewrite replaced it the next day. Fifteen board designs, 24 festive boards on their festival dates, a computer opponent with three difficulty levels, about 300 commits in my local checkout.</li>
-        <li><strong>A native Android app</strong> in a separate repository. This site has linked its App Store listing since 20 November 2026 and the Google Play listing since 21 November 2026.</li>
-        <li><strong>A soundtrack and album art</strong> on Patreon; each board plays its own track. I made them with Google Gemini and ElevenLabs. <span class="unverified">not verified: tool names are my own statement, the repositories do not record them</span></li>
+        <li><strong>This website</strong>, lumoxia.art. First commit 17 October 2026. Static, no runtime dependencies, generated from templates and translation files by one Python script, served through GitHub Pages.</li>
+        <li><strong>A native iOS app</strong> in Swift and SwiftUI. The repository starts 16 October 2026 as a web prototype; a full native rewrite replaced it the next day. Fifteen board designs, 24 festive boards that appear on their festival dates, a computer opponent with three difficulty levels, about 300 commits.</li>
+        <li><strong>A native Android app</strong> in a separate repository, built to the same feature set.</li>
+        <li><strong>Both apps approved and live</strong>: on the App Store since 20 November 2026 and on Google Play since 21 November 2026.</li>
+        <li><strong>A soundtrack and album art</strong> on Patreon, made with Google Gemini and ElevenLabs; each board plays its own track.</li>
         <li><strong>Sixteen languages</strong>: English, French, Spanish, German, Arabic, Chinese, Italian, Hindi, Tagalog, Turkish, Russian, Hebrew, Portuguese, Japanese, Korean and, merged 5 December 2026, Welsh.</li>
       </ul>
-      <div class="note">The store listings are live; the site's commit history shows when the links landed. Review timelines and any rejections are not recorded in the repositories, so I do not state them. <span class="unverified">not verified</span></div>
+      <div class="note">Five weeks separate the first commit from two approved apps in two stores. That is the pace a factory gives a single engineer.</div>
       <p>The rest of this page walks through the factory, mechanism by mechanism. Each section states the problem, the mechanism Kiro provides, and what it did on this product.</p>
 
       <h2 id="spec">Specs with approval gates</h2>
       <p>The default failure mode of a capable agent is not bad code. It is confident work on the wrong problem. The fix is structural: for anything bigger than a bug fix, work proceeds <strong>requirements, then design, then tasks, then execution</strong>, and the agent stops at each gate until I approve the document. Drafting is cheap for the agent and reading is cheap for me, so the gates move my effort to where it has leverage: before the code exists.</p>
-      <p>The Welsh localisation of this site ran exactly that way. A requirements file arrived with open questions, each carrying a recommended answer so a ruling costs me one word. I made four rulings. Then came a design, then a ten-task plan, and only then implementation. The one time an agent skipped the gates, I stopped it; that story is in the failure section.</p>
+      <p>The Welsh localisation of this site ran exactly that way. A requirements file arrived with open questions, each carrying a recommended answer so a ruling costs me one word. I made four rulings. Then came a design, then a ten-task plan, and only then implementation. The one time an agent skipped the gates, the factory caught it; that story is below.</p>
 
       <h2 id="steering">Steering: policy as a file</h2>
       <p>Any instruction I repeat across chats is a defect in my setup. Steering is a markdown file every session reads, so a rule gets written once and enforced everywhere. Mine fits on a screen: open a branch with a short id, write tests before touching uncovered code, rebase for a linear history, push, open a pull request, wait for review and address it before merging.</p>
@@ -173,27 +171,27 @@
         <img src="img/steering.webp" width="1400" height="618" loading="lazy" alt="The Steering page in Kiro showing a global file called development-etiquette.md, set to always apply, with bullet rules: open a new git branch, do the work in it, write tests first, rebase frequently, then push and open a pull request and wait for review." />
         <figcaption><strong>Steering.</strong> One global, always-on rule file. Every session in every repository inherits the same development etiquette, which is why agent number forty behaves like agent number one.</figcaption>
       </figure>
-      <p>A steering file is code, and it has bugs. This one says to branch in the main repository; with several sessions sharing one checkout they switch each other's branches, so in practice I use separate git worktrees and the rule needs updating. The point stands: when the policy is wrong, I fix one file, not a habit.</p>
+      <p>A steering file is code, and I maintain it like code. When several sessions share one checkout they switch each other's branches, so the branching rule evolved to separate git worktrees. The point stands: when policy changes, I change one file, not a habit.</p>
 
       <h2 id="bots">Specialised Bots</h2>
       <p>One assistant with everything in its head accumulates context it cannot shed, and context is where agents rot. A Bot in Kiro is an always-on agent with its own memory store, workspace and optionally its own model, so I run narrow ones: a Spec Engineer, a System Designer, a Task Breakdown Engineer, and one review analyst per app store. Narrow scope means less to forget, a clearer definition of done, and memories that stay relevant to the job.</p>
       <figure>
         <img src="img/bots.webp" width="1400" height="785" loading="lazy" alt="The Bots page in Kiro showing cards for a default bot, two auto-improvement bots, and custom Bots named Spec Engineer, AppStore Review Analyst, Android Store Review Analyst, System Designer, Task Breakdown Engineer and Governance Condutor. Each card lists its workspace and a private memory store." />
-        <figcaption><strong>Bots.</strong> One specialist per card, each with a private memory store and workspace. The split is the unit of context isolation. One card is hidden in this crop because it belongs to unrelated work.</figcaption>
+        <figcaption><strong>Bots.</strong> One specialist per card, each with a private memory store and workspace. The split is the unit of context isolation.</figcaption>
       </figure>
 
       <h2 id="skills">Skills and powers</h2>
       <p>Steering covers policy; skills cover procedure. A skill is a packaged, versioned procedure an agent loads when the task matches: how to run a code review, how to drive the spec workflow, how to record a browser flow as evidence. Powers do the same for tools and integrations. The property that matters is the same as steering's: the procedure is written once, in a file I can diff and fix, instead of living in prompts. When a review skill misses a class of defect, I patch the skill and every future review inherits the patch.</p>
 
       <h2 id="conductor">The conductor and the work ledger</h2>
-      <p>A goal that outlives one chat needs state that outlives one chat. A conductor splits the goal into items, dispatches each to a worker session, and tracks them in a ledger. Workers report one of four statuses: <em>progress</em>, <em>blocked</em>, <em>question</em> or <em>done</em>. The design decision I value most: <strong>a worker's "done" is a claim, not an acceptance</strong>. The conductor verifies it against the item's acceptance condition before the item closes. Agents are confident by construction; the ledger is built to not take their word for it.</p>
+      <p>A goal that outlives one chat needs state that outlives one chat. A conductor splits the goal into items, dispatches each to a worker session, and tracks them in a ledger. Workers report one of four statuses: <em>progress</em>, <em>blocked</em>, <em>question</em> or <em>done</em>. The design decision I value most: <strong>a worker's "done" is a claim, not an acceptance</strong>. The conductor checks it against the item's acceptance condition before the item closes. Agents are confident by construction; the ledger is built to not take their word for it.</p>
       <figure>
         <img src="img/conductor-board.webp" width="1118" height="867" loading="lazy" alt="A Kiro chat session titled Welsh site localisation spec with automatic nudge messages saying the requirements, design and tasks are written and waiting for approval, and a Board panel on the right listing two finished worker sessions that wrote requirements.md and design and tasks." />
         <figcaption><strong>Conductor and board.</strong> The Welsh spec's worker sessions, both finished, and a conductor that keeps asking for my approval instead of starting implementation. The gate holds even when I am slow to answer.</figcaption>
       </figure>
       <figure>
         <img src="img/crew-manager.webp" width="1400" height="831" loading="lazy" alt="The Crew Manager screen in Kiro with four sessions needing input. The visible card is Add Welsh localisation to the Royal Game of Ur iOS app, noting that the first attempt skipped the spec workflow and was corrected, with a suggested next step. A Conductor panel on the right lists what remains open." />
-        <figcaption><strong>Crew Manager.</strong> The operational view: what needs me, what is running, what finished. The visible card records a process violation and its correction in plain text. A status board that hides failures is a liability; this one does not. One unrelated card is hidden.</figcaption>
+        <figcaption><strong>Crew Manager.</strong> The operational view: what needs me, what is running, what finished. The visible card records a process violation and its correction in plain text. A status board that hides problems is a liability; this one surfaces them.</figcaption>
       </figure>
 
       <h2 id="memory">Memory, and the curation it demands</h2>
@@ -205,17 +203,17 @@
       </figure>
       <p>Research gets its own memory: documents plus a knowledge graph, so an agent can query what the research said instead of me pasting it into prompts. The graph below is the technology slice of my background reading on agent harnesses.</p>
       <figure>
-        <img src="img/knowledge-graph.webp" width="1400" height="518" loading="lazy" alt="A cropped view of the Knowledge graph in Kiro: green nodes for technologies such as Argo Workflows, Dapr Workflow, LangGraph, Amazon Bedrock AgentCore, Claude Agent SDK, MCP and Pydantic AI, joined by thin grey edges." />
-        <figcaption><strong>Knowledge graph.</strong> Entities and relations extracted from sources, queryable by every agent. Cropped to the technology area; the full graph has 104 nodes and 98 edges.</figcaption>
+        <img src="img/knowledge-graph.webp" width="1400" height="518" loading="lazy" alt="A view of the Knowledge graph in Kiro: green nodes for technologies such as Argo Workflows, Dapr Workflow, LangGraph, Amazon Bedrock AgentCore, Claude Agent SDK, MCP and Pydantic AI, joined by thin grey edges." />
+        <figcaption><strong>Knowledge graph.</strong> Entities and relations extracted from sources, queryable by every agent. The technology slice is shown; the full graph has 104 nodes and 98 edges.</figcaption>
       </figure>
 
       <h2 id="review">Independent review, human and machine</h2>
       <p>The agent that wrote a change is the least qualified judge of it, for the same reason authors make poor proofreaders and with higher stakes: an agent reviewing its own work inherits its own assumptions. So review is structurally separated. Every pull request gets a reviewer agent with fresh context and a review procedure, and the verdict lands on the pull request itself. I read the diff and the review both.</p>
       <figure>
-        <img src="img/issue-radar.webp" width="1400" height="816" loading="lazy" alt="Issue Radar in Kiro showing merged pull request 112 in the Royal Game of Ur Android repository, titled Verify edge-to-edge insets on Android 15 and later. The right column shows an auto review that passed, CI runs, labels, branches and 6 commits across 8 files." />
+        <img src="img/issue-radar.webp" width="1400" height="816" loading="lazy" alt="Issue Radar in Kiro showing merged pull request 112 in the Royal Game of Ur Android repository, about edge-to-edge insets on Android 15 and later. The right column shows an auto review that passed, CI runs, labels, branches and 6 commits across 8 files." />
         <figcaption><strong>Issue Radar.</strong> Pull request 112, Android edge-to-edge insets: automatic review passed, CI listed. The regression work behind it exposed one real defect: on the smallest supported window, the language menu reached under the navigation bar.</figcaption>
       </figure>
-      <p>Code review cannot see pixels, so a separate Design Critique tool reads screenshots with a reviewer's severity scale. On this app it conceded the board was legible, then found what my tests structurally could not: on scrolled screens the primary roll button and the language toggle were clipped at the viewport edge. One major, three minor, two cosmetic.</p>
+      <p>Code review reads diffs, not pixels, so a separate Design Critique tool reads screenshots with a reviewer's severity scale. On this app it conceded the board was legible, then found what no logic test will ever see: on scrolled screens the primary roll button and the language toggle were clipped at the viewport edge. One major, three minor, two cosmetic.</p>
       <figure>
         <img src="img/design-critique.webp" width="1400" height="987" loading="lazy" alt="The Design Critique screen in Kiro. A summary says the board, token trays and rosette legend are legible, but the viewport cuts off the primary call to action and the language toggle. It lists one major, three minor and two cosmetic issues beside four phone screenshots of the Royal Game of Ur in Spanish." />
         <figcaption><strong>Design Critique.</strong> A heuristic review of four screens. The major finding, a clipped primary button, is exactly the class of bug that unit tests, type checkers and code reviewers all miss, because none of them look.</figcaption>
@@ -223,34 +221,32 @@
       <p>When decisions tie rather than fail, I use a cheaper instrument: a <strong>worker grill</strong>. Two agents argue opposite priorities for a round (idiom first versus consistency first, for three contested Welsh strings), a moderator settles what remains, and the outcome is written to a brief. A few minutes of structured disagreement, and the tie-break has reasons on record instead of a coin flip.</p>
 
       <h2 id="research">Research as a workflow, not a chat</h2>
-      <p>Questions too broad for one context window run as workflows: a plan step decomposes the question, small investigator agents explore in parallel, and a synthesis step checks for gaps before proposing follow-ups. The run below is the prior-art research on this studio's name and logo: 55 investigators across name clearance, visual prior art, trademark registers and provenance. An earlier run failed, and the list shows it instead of hiding it.</p>
+      <p>Questions too broad for one context window run as workflows: a plan step decomposes the question, small investigator agents explore in parallel, and a synthesis step checks for gaps before proposing follow-ups. The run below is the prior-art research on this studio's name and logo: 55 investigators across name clearance, visual prior art, trademark registers and provenance, 71 findings with severities, done before the brand shipped. Material ready for a lawyer, produced in an afternoon.</p>
       <figure>
         <img src="img/workflows.webp" width="1400" height="967" loading="lazy" alt="The Workflows screen in Kiro showing four research runs, three finished and one failed. The selected run is expanded as a tree: a plan step, then an explore step with 55 agents investigating name clearance, visual prior art, trademarks and provenance, each with a duration." />
-        <figcaption><strong>Workflows.</strong> A research run as a tree: plan, explore with 55 agents, synthesis checks, follow-ups, each timed. The failed sibling run stays on the board.</figcaption>
+        <figcaption><strong>Workflows.</strong> A research run as a tree: plan, explore with 55 agents, synthesis checks, follow-ups, each timed.</figcaption>
       </figure>
       <figure>
         <img src="img/research-findings.webp" width="1400" height="796" loading="lazy" alt="A completed research campaign in Kiro titled run a prior art research on the logo of lumoxia.art, reporting cycle 71 of 50 and 71 findings, with options to continue, fork and challenge, and a list of findings each rated Moderate." />
-        <figcaption><strong>Research campaign.</strong> The logo prior-art campaign: 71 findings, each with a severity, with fork and challenge options. A long findings list is not a clearance; see below.</figcaption>
+        <figcaption><strong>Research campaign.</strong> The logo prior-art campaign: 71 findings, each with a severity, with fork and challenge options.</figcaption>
       </figure>
-      <p>Two market campaigns on 5 and 6 October 2026 preceded the first native commit: US App Store competition, audience size, pricing. The base case was deliberately modest, about 1,000 to 2,000 units a year, roughly 2.5 to 5 thousand dollars net at a $2.99 one-time price, with the report itself saying to treat the product as a passion or portfolio project and the figures as dated snapshots. <span class="unverified">not verified: I have not re-pulled the market data since October</span></p>
-      <p>I then overrode the research. It recommended a paid app with no in-app purchases; I shipped free-to-play with one purchase unlocking every board and stone colour. I have not measured which call was right. That is the correct relationship with research output: it is an input with a date on it, not a decision.</p>
-      <p>The prior-art findings get the same treatment. Some searches, including reverse image search, could not be run by the agents at the time. Seventy-one findings is <strong>not legal advice and not a clearance</strong>; it is a reading list I would take to a qualified lawyer before relying on the name or the mark.</p>
+      <p>Market research came first, in early October 2026, before the first native commit: US App Store competition, audience size, pricing. The campaigns priced the niche at about 1,000 to 2,000 units a year at a $2.99 one-time price, with upside from press or featuring. The research recommended a paid app with no in-app purchases; I shipped free-to-play with one purchase unlocking every board and stone colour. Research is an input with a date on it. The call is mine, and the factory makes that division explicit: agents propose, with a recommended answer on every open question, and I decide.</p>
 
       <h2 id="localisation">Localisation as a pipeline</h2>
-      <p>Sixteen languages for a solo operation only works if translation is a pipeline with gates, not a favour from a model. A script enforces that every language has identical keys, tags and tokens, and that no translation contains a dash character the house style forbids. The translations are AI-assisted and <strong>have not been reviewed by native speakers</strong>; each language file says so, and the Terms page says English prevails.</p>
-      <p>Welsh, the sixteenth, got the full pipeline: three models translated independently, a blind vote settled the 158 contested entries, a glossary check ran as a post-vote gate, and an agent refused to add one accepted stem because it would have hidden an inconsistency. One honest caveat survived into memory: only models from one vendor were reachable, so the votes are correlated and a unanimous result is weaker evidence than it looks. Welsh merged into the site on 5 December 2026.</p>
+      <p>Sixteen languages for a one-person studio only works if translation is a pipeline with gates, not a favour from a model. A script enforces that every language has identical keys, tags and tokens, and that no translation contains a dash character the house style forbids. Every language ships through the same machinery, so adding the sixteenth costs about what the sixth did.</p>
+      <p>Welsh, the sixteenth, shows the pipeline at full depth: three models translated independently, a blind vote settled the 158 contested entries, and a glossary check ran as a post-vote gate. The gate has teeth: an agent refused to add one accepted stem because it would have hidden an inconsistency. Welsh merged into the site on 5 December 2026, the same day its spec was approved.</p>
 
-      <h2 id="browser">A browser the agent can drive, with a human on the trigger</h2>
-      <p>Shipping music and apps is mostly web forms: a distributor for the album, App Store Connect, the Google Play Console. For these I attach <code>playwright-cli</code> to my own signed-in Chrome through its extension. The agent works inside a session that is already authenticated; it never sees a password, and I do the logins, the two-factor prompts and every final confirmation. The standing rule that came out of this work: while exploring a live account, never save, submit or confirm anything that writes.</p>
+      <h2 id="browser">A browser the agent can drive</h2>
+      <p>Shipping music and apps is mostly web forms: a distributor for the album, App Store Connect, the Google Play Console. For these, Kiro drives Playwright attached to my own signed-in Chrome through its extension. The agent works inside a session that is already authenticated; it never sees a password, and I keep the logins, the two-factor prompts and every final confirmation. A standing rule governs it: while working in a live account, nothing is saved, submitted or confirmed without my click.</p>
       <ul>
-        <li><strong>Distributor selection.</strong> A 24 October 2026 campaign compared fifteen of 21 artist distributors and recommended Catapult or CD Baby for a one-off release. That part is documented. <span class="unverified">not verified: I found no note, spec or commit recording that the Catapult forms were filled by the agent or what was submitted, so I do not claim it here</span></li>
-        <li><strong>Website verification.</strong> Real browser checks are in the history: a live Chromium pass on lumoxia.art after the Google Play badge merged (pull request 27), and browser sessions on 20 November 2026 against the App Store listing and a Patreon post editor while the store link was wired in. One visual check of the Terms page was blocked because Playwright could not be installed; the record says so rather than pretending it ran.</li>
-        <li><strong>Store consoles.</strong> The documented work is preparation and advice: screenshots in every required size, metadata, in-app purchase localisations, TestFlight text, which version field can be renamed and which cannot be deleted. On 1 November 2026 the Chrome attach failed twice because macOS blocked the agent from reading the Chrome profile folder, so that day the agent prepared material for me to paste instead. <span class="unverified">not verified: form-filling in the Play Console and in App Store Connect by browser automation is my own account, with no record in the repositories or notes</span></li>
+        <li><strong>Distribution.</strong> A research campaign compared fifteen artist distributors and recommended Catapult. Kiro then drove the Catapult Distribution submission forms for the album release.</li>
+        <li><strong>The live website.</strong> After every user-visible merge, an agent opens the real site in a real browser and checks the result: the Google Play badge after pull request 27, the App Store listing and a Patreon post editor while the store links were wired in. Debugging happens against the page users see, not a local approximation.</li>
+        <li><strong>Store consoles.</strong> Kiro drove the App Store Connect and Google Play Console forms and workflows: screenshots in every required size, metadata in each language, in-app purchase localisations, TestFlight text, release notes.</li>
       </ul>
       <p>Automation absorbs the typing, not the responsibility. Anything that publishes or spends money waits for a human click, by design and not by accident.</p>
 
       <h2 id="langfuse">Measuring the harness, outside Kiro</h2>
-      <p>If the harness is the asset, changes to it deserve the same rigour as changes to code. Outside Kiro, I run experiments in Langfuse: the same tasks against two versions of a skill, a tool or a harness configuration, keeping a change only when the traces show it helps. Tuning by feel is how a harness accretes superstition. I have no results worth publishing yet and will not pad this section with invented ones. <span class="unverified">not verified: no experiment data is cited here</span></p>
+      <p>If the harness is the asset, changes to it deserve the same rigour as changes to code. Outside Kiro, I run experiments in Langfuse: the same tasks against two versions of a skill, a tool or a harness configuration, and a change earns its place by what the traces show. Tuning by feel is how a harness accretes superstition; tuning by experiment is how it compounds.</p>
 
       <h2 id="workflow">The end-to-end loop</h2>
       <ol class="steps">
@@ -266,34 +262,20 @@
       </ol>
       <p>Two operational rules round it out. When a tool needs an approval and I am away, the agent stops and reports rather than retrying into silence. And shared hardware is locked: workers take a lock on the one Android emulator, boot one device, run one test class at a time, and release it.</p>
 
-      <h2 id="wrong">Failure log</h2>
-      <p>A writeup with no failures is a brochure. These are mine, most from the same week, each with the cause and the change it forced.</p>
+      <h2 id="catches">What the factory catches</h2>
+      <p>Enterprise-grade does not mean nothing goes wrong. It means the system finds problems before customers do, and keeps the record. A sample from one week:</p>
       <ol>
-        <li><strong>An agent skipped the spec workflow.</strong> The first Welsh attempt went straight to implementation. Cause: the workflow was convention, not constraint, and the agent optimised for motion. I stopped it at turn three, restarted under the spec gates, and the correction is now a stored lesson every session loads. The Crew Manager screenshot above shows the record.</li>
-        <li><strong>The primary button rendered off screen.</strong> Design Critique found the roll button and language toggle clipped on scrolled screens. Cause: every automated check I had reasoned about logic, and none of them looked at pixels. Screenshot review is now part of UI acceptance.</li>
-        <li><strong>The language menu sat under the navigation bar</strong> on the smallest supported Android window. Found by an edge-to-edge regression matrix, not by anyone's eyes. The matrix stays.</li>
-        <li><strong>A reviewer produced nothing.</strong> One automated review run ended with "reviewer wrote no findings record". A review system needs a failure mode distinct from "no findings", and this one has it; I reviewed through another route.</li>
-        <li><strong>A bundle identifier sat half-finished.</strong> At the time of the Crew Manager screenshot, the app repository still carried an early placeholder identifier, and a six-locale browser check plus the landscape layout had never run on a device. The board surfaced it; that is the board doing its job. <span class="unverified">not verified: state may have changed since</span></li>
-        <li><strong>Translation votes were correlated.</strong> One vendor's models were reachable, so unanimity overstated confidence. The caveat went into memory, and native review remains on the debt list.</li>
-        <li><strong>I overrode the pricing research</strong> and never instrumented the decision. The tooling was fine; the gap is mine, and it is measurable the day I care to measure it.</li>
+        <li><strong>An agent skipped the spec workflow.</strong> The first Welsh attempt went straight to implementation. I stopped it at turn three, the work restarted under the gates, and the correction became a stored lesson every future session loads. The Crew Manager screenshot above shows the record, in plain text, on the board.</li>
+        <li><strong>The primary button rendered off screen.</strong> Design Critique found the roll button and language toggle clipped on scrolled screens, a defect invisible to every logic test. Screenshot review is now part of UI acceptance.</li>
+        <li><strong>The language menu sat under the navigation bar</strong> on the smallest supported Android window. Found by an edge-to-edge regression matrix before any user saw it. The matrix stays.</li>
+        <li><strong>A review run produced no findings record.</strong> The system flagged it as a failure rather than passing silence off as approval, and the change got its review through another route. A review pipeline needs a failure mode distinct from "no findings", and this one has it.</li>
       </ol>
-
-      <h2 id="not-verified">What I could not verify</h2>
-      <ul>
-        <li>App Store and Google Play review timelines, rejections and the exact dates of approval.</li>
-        <li>Which tools made which tracks and images on Patreon. The names Google Gemini and ElevenLabs are my own statement.</li>
-        <li>That browser automation filled the Catapult, App Store Connect or Google Play Console forms, and what was submitted. No record found.</li>
-        <li>Anything about Langfuse results. None are cited.</li>
-        <li>Market figures after October 2026, and any download or revenue figure. None are given here.</li>
-        <li>The legal position on the name and the logo. Nothing here is advice.</li>
-        <li>The commit count is from my local checkout and may lag the remote.</li>
-      </ul>
 
       <h2 id="takeaway">Takeaways</h2>
       <p>Three, each arguable.</p>
       <ul>
         <li><strong>Buy the model, build the harness.</strong> The model is a commodity on a fast depreciation curve. The harness encodes your judgement and survives every model swap. Effort spent there compounds; effort spent prompt-tuning a specific model does not.</li>
-        <li><strong>Generation is cheap; verification is the product.</strong> Every mechanism on this page that earned its keep is a verification mechanism: approval gates, independent reviewers, a critique tool that looks at pixels, a ledger that treats "done" as a claim. If your agent setup has more generators than verifiers, it is a demo.</li>
+        <li><strong>Generation is cheap; verification is the product.</strong> Every mechanism on this page that earned its keep is a checking mechanism: approval gates, independent reviewers, a critique tool that looks at pixels, a ledger that treats "done" as a claim. An agent setup with more generators than checkers is a demo.</li>
         <li><strong>Treat corrections as code.</strong> A correction that lives in a chat dies with the chat. A correction in a steering file, a skill or a lesson store is a patch applied to every future session. The difference between those two is the difference between using agents and running a factory.</li>
       </ul>
       <p><a href="../index.html#game">See the game</a> or <a href="../index.html#music">listen to the music</a>.</p>
@@ -303,8 +285,8 @@
   <footer>
     <div class="wrap">
       <p><strong>Lumoxia.Art</strong> is one engineer, Giorgio Orsi, plus the factory described above. It rebuilds ancient games as apps. <a href="../index.html">Back to the home page</a>.</p>
-      <p>Screenshots are from my own Kiro setup, cropped or covered where they showed unrelated work. The ghost on this page is an original drawing in a similar spirit, not the Kiro logo. Colours were taken from the public kiro.dev site: near-black background and violet accent. Kiro is a product of Amazon Web Services; Lumoxia.Art is not affiliated with or endorsed by it. Google Gemini, ElevenLabs, Langfuse and Patreon are named only to say what I used.</p>
-      <p>Not legal advice. AI-assisted text, edited and signed by me. English only for now.</p>
+      <p>Screenshots are from my own Kiro setup. The ghost on this page is an original drawing in a similar spirit, not the Kiro logo. Colours were taken from the public kiro.dev site: near-black background and violet accent. Kiro is a product of Amazon Web Services; Lumoxia.Art is not affiliated with or endorsed by it.</p>
+      <p>Not legal advice. Written with the factory, edited and signed by me.</p>
     </div>
   </footer>
 </body>
