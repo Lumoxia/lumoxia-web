@@ -383,10 +383,11 @@ class Generated(unittest.TestCase):
             i = after.index(en["footer.age"])
             self.assertGreater(i, 0, name)
             after = after[:i] + after[i + 1:]
-            self.assertEqual(after[i - 1][-1:], "\u00b7", name)
-            after[i - 1] = after[i - 1][:-1].rstrip()
-            if not after[i - 1]:
-                after.pop(i - 1)
+            if name != "index":  # on the home page the legal links start their own row, with no separator before
+                self.assertEqual(after[i - 1][-1:], "\u00b7", name)
+                after[i - 1] = after[i - 1][:-1].rstrip()
+                if not after[i - 1]:
+                    after.pop(i - 1)
             after = self.undo_iap_changes(after, name)
             if name == "index":
                 after = self.undo_store_changes(after)
@@ -498,6 +499,13 @@ class Generated(unittest.TestCase):
             order = ["https://github.com/Lumoxia", build.PATREON_URL, "https://www.instagram.com/lumoxia.art/",
                      "https://x.com/lumoxia_art"]
             self.assertEqual([hrefs.index(h) for h in order], sorted(hrefs.index(h) for h in order), code)
+            rows = re.findall(r"<p>\s*(<a href=.*?)</p>", footer, re.S)
+            self.assertEqual(len(rows), 2, code)  # social row, then legal row
+            self.assertIn("lumoxia.art", rows[0], code)
+            self.assertIn("x.com/lumoxia_art", rows[0], code)
+            self.assertNotIn("age-suitability", rows[0], code)
+            self.assertIn("age-suitability", rows[1], code)
+            self.assertIn("/terms/", rows[1], code)
             for url, label in (("https://www.instagram.com/lumoxia.art/", "Instagram"), ("https://x.com/lumoxia_art", "X")):
                 self.assertIn(f'<a href="{url}" target="_blank" rel="noopener">{label}</a>', footer, code)
 
