@@ -43,7 +43,7 @@ Digraph and case handling (all outcomes): no `hyphens: auto` and no `word-break`
 
 - Same 87 keys as `en.json`, same tags and tokens, no em or en dashes, `"_review"` is the string `unreviewed` plus the flagged-key list described below (the file keeps `_review` as the only underscore key, like the others; the per-key flags go in `i18n/README.md` under Review status, as for `ja` and `ko`, if `_review` must stay a plain string; the implementer follows the existing files' shape).
 - Style: polite `chi`; neutral standard written Welsh; one form per key (no plural machinery), counts rephrased; solo-studio voice, no "we/our"; `Lumoxia.Art` where the other languages use it.
-- `game.b3` ("Nine languages") translates the English line as it is today.
+- `game.b3` ("Nine languages") states the app's language count; SUPERSEDED (owner, 2026-12-05): sixteen in all 16 files, as counted in the app's `LocaleInfo.all`.
 - "Last updated" date: Welsh month name in the same format as the other languages.
 - Terms: `terms.meta` ends with the English-prevails sentence; all eight Apple points kept; `terms.licence`, `terms.warranty`, `terms.liability`, `terms.law` listed as read-first keys in the Review status section.
 - Translation is done in chunks (see tasks 4.1 to 4.4) so each chunk stays reviewable and no single pass has to hold all 87 keys. A key-parity run after each chunk catches drift early.

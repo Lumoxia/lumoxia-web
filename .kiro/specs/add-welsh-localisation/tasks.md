@@ -21,7 +21,7 @@ Work on a branch `feature/localise-cy` opened from `main`, rebase as `main` move
   - Done when: `python3 scripts/check_i18n.py` reports only the missing `cy.json` and `app-terms.json` entry.
 
 - [ ] 4. Translate `i18n/strings/cy.json` in chunks. Depends on: 3. Start the file as a copy of `en.json` keys, then fill in order, running `python3 scripts/check_i18n.py` after each chunk (untranslated chunks still hold English so parity holds).
-  - [ ] 4.1 Chunk A: site chrome, nav, hero, home page sections (everything before the FAQ keys), `game.*` including `game.b3` unchanged in meaning. (Req strings bullet, tone bullet, `game.b3` bullet)
+  - [ ] 4.1 Chunk A: site chrome, nav, hero, home page sections (everything before the FAQ keys), `game.*` including `game.b3` (now the app's count, sixteen, per the owner's later ruling). (Req strings bullet, tone bullet, `game.b3` bullet)
   - [ ] 4.2 Chunk B: FAQ and the support page keys.
   - [ ] 4.3 Chunk C: privacy page keys and age-suitability keys.
   - [ ] 4.4 Chunk D: Terms keys (`terms.*`), with `terms.meta` ending in the English-prevails sentence, all eight Apple points kept, and the "Last updated" date in Welsh (month name e.g. `Rhagfyr`). Then set `"_review": "unreviewed"`.

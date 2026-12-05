@@ -63,7 +63,7 @@ The translations were drafted with AI assistance and have **not** been reviewed 
 in its `_review` key (`unreviewed`). When a native speaker has checked a language, change it to
 `reviewed by <name>, <date>`.
 
-Welsh (`cy`) is `unreviewed` like the others. A Welsh reader should read first `terms.licence`, `terms.warranty`, `terms.liability` and `terms.law`, which carry legal force. `game.b3` still says "Nine languages", as in the other languages. The site uses polite `chi` and neutral standard Welsh, one form per string. The footer trademark lines stay in English in every language.
+Welsh (`cy`) is `unreviewed` like the others. A Welsh reader should read first `terms.licence`, `terms.warranty`, `terms.liability` and `terms.law`, which carry legal force. `game.b3` says "Sixteen languages" in every language: it is the number of languages in the app's `LocaleInfo.all` on `feature/welsh-localisation` (Lumoxia/Royal-Game-of-Ur-iOS#102), also the 16 languages in the app's `Localizable.xcstrings`. Update all 16 files together when the app's count changes. The site uses polite `chi` and neutral standard Welsh, one form per string. The footer trademark lines stay in English in every language.
 
 Things a reviewer should look at first: the wording the app does not define (the gear icon and book icon descriptions,
 "board button", "Apps" in the iOS Settings path, the "This website" paragraph on the Privacy page, the month name in the
@@ -74,7 +74,7 @@ To submit a correction, edit the string file and run the steps above, or open an
 Portuguese is written to read naturally in both Brazil and Portugal, so a reviewer from either country should check it.
 Where the two differ (the iOS Settings app is Ajustes in Brazil and Definições in Portugal), both are named or a shared
 word is used; see its `_review` key. Hebrew uses plural or neutral phrasing where it can and masculine imperatives for
-buttons. The "Nine languages" line on the home page describes the app, which does not yet include the six new languages.
+buttons. The "Sixteen languages" line on the home page (`game.b3`) states the app's language count, taken from the app's `LocaleInfo.all` on its Welsh branch; it is the same number as the site's sixteen only because the app lists the same languages.
 
 ## Store attribution
 
