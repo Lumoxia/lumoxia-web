@@ -10,7 +10,7 @@ distributes them.
 |---|---|
 | `app-store/<code>.svg` for en, fr, es, de, zh, it, tl, tr, ru, he, pt, ja, ko | Apple Marketing Tools, `https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/<locale>/download`, file `black.svg`. Locales: en-us, fr-fr, es-es, de-de, zh-cn, it-it, tl-ph, tr-tr, ru-ru, he-il, pt-br, ja-jp, ko-kr |
 
-Apple publishes no badge for Arabic (`ar-sa`) or Hindi (`hi-in`): the toolbox answers 404. Those two pages use
+Apple publishes no badge for Arabic (`ar-sa`), Hindi (`hi-in`) or Welsh (`cy-gb`): the toolbox answers 404 (Welsh checked 2026-12-05). Those three pages use
 `app-store/en.svg`; the exceptions are listed in `english_for` in `APPSTORE_BADGE` in `scripts/build.py`, and any other
 missing file fails the build. `app-store/en.svg` is the US-UK badge that was stored here before it was shown, and is
 byte-identical to the toolbox file.
@@ -25,12 +25,11 @@ exactly as Google distributes them (PNG, 646 x 250 px).
 
 | Files | Source (fetched 2026-11-21) |
 |---|---|
-| `google-play/<code>.png` for all 15 site languages | Google Play badges, `https://play.google.com/intl/en_us/badges/` (Partner Marketing Hub). Each file is `https://play.google.com/intl/en_us/badges/static/images/badges/<locale>_badge_web_generic.png`, answered with HTTP 200 and `image/png` |
+| `google-play/<code>.png` for the 15 site languages that have a Google badge | Google Play badges, `https://play.google.com/intl/en_us/badges/` (Partner Marketing Hub). Each file is `https://play.google.com/intl/en_us/badges/static/images/badges/<locale>_badge_web_generic.png`, answered with HTTP 200 and `image/png` |
 
 Locale mapping, site code to Google's file: en to `en`, fr to `fr`, es to `es`, de to `de`, ar to `ar`, zh to `zh-cn`,
 it to `it`, hi to `hi`, tl to `fil` (Filipino, Google's code for Tagalog), tr to `tr`, ru to `ru`, he to `iw` (Google's
-legacy code for Hebrew), pt to `pt-br` (the site's Portuguese is Brazilian), ja to `ja`, ko to `ko`. Google publishes a
-file for every site language, so `english_for` in `PLAYSTORE_BADGE` is empty and any missing file fails the build.
+legacy code for Hebrew), pt to `pt-br` (the site's Portuguese is Brazilian), ja to `ja`, ko to `ko`. Google publishes no Welsh badge (`cy` and `cy-gb` both answer 404, checked 2026-12-05), so Welsh uses `google-play/en.png`; `english_for` in `PLAYSTORE_BADGE` is `("cy",)` and any other missing file fails the build.
 `google-play/en.png` is the English badge that was stored here before it was shown (`google-play.png`) and is
 byte-identical to the file Google serves today.
 

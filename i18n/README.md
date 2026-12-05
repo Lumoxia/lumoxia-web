@@ -1,12 +1,12 @@
 # Translations
 
-The site is available in fifteen languages: the nine of the app *The Royal Game of Ur*, in the app's order, then six
-the site added first:
-English, Français, Español, Deutsch, العربية, 中文, Italiano, हिन्दी, Tagalog, Türkçe, Русский, עברית, Português, 日本語, 한국어.
+The site is available in sixteen languages: the nine of the app *The Royal Game of Ur*, in the app's order, then six
+the site added first, then Welsh:
+English, Français, Español, Deutsch, العربية, 中文, Italiano, हिन्दी, Tagalog, Türkçe, Русский, עברית, Português, 日本語, 한국어, Cymraeg.
 
 The app's `LocaleInfo.all` in `ios/UrCore/Sources/UrCore/Localisation/Localisation.swift` in the app repository defines
 the first nine. The site is ahead of the app for Turkish, Russian, Hebrew, Portuguese, Japanese and Korean, so the app-repo comparison below
-reports those six as missing from the app until the app ships them, and `sync_app_terms.py` cannot refresh their entries in
+reports those six as missing from the app until the app ships them. Welsh (`cy`) is a normal app language here, not one of the pending six: the app's Welsh is on its `feature/welsh-localisation` branch (Lumoxia/Royal-Game-of-Ur-iOS#102), so `--app-repo` reports `cy` missing until that branch merges, and `sync_app_terms.py` cannot refresh their entries in
 `app-terms.json` (they are drafted by hand). The app repository is private, so CI cannot read it. On your own machine:
 
 ```bash
@@ -17,7 +17,7 @@ python3 scripts/check_i18n.py --app-repo ../royalgameofurl_mobile_app
 
 | File | What it is |
 |---|---|
-| `languages.json` | The fifteen languages: code, `lang` tag, native name, short label, direction, font set |
+| `languages.json` | The sixteen languages: code, `lang` tag, native name, short label, direction, font set |
 | `strings/<code>.json` | Every translatable string for one language. `en.json` is the source. Keys starting with `_` are notes |
 | `app-terms.json` | The app's own wording (name, Single Player, 2 Players, Stats, ...) per language |
 | `../templates/` | The page templates |
@@ -26,7 +26,7 @@ The generated pages (`/`, `/fr/`, `/ar/`, ...) are committed. Do not edit them b
 
 ## Changing a string
 
-1. Edit the key in `strings/en.json` and in the other fourteen files (keys must match everywhere).
+1. Edit the key in `strings/en.json` and in the other fifteen files (keys must match everywhere).
 2. Run `python3 scripts/build.py`.
 3. Run `python3 scripts/check_i18n.py` and `python3 scripts/test_build.py`.
 4. Commit the strings and the generated pages together.
@@ -53,11 +53,17 @@ privacy copy quote them as the app's real labels (Rules, Stats, Single Player, s
 Japanese or Korean, run `scripts/sync_app_terms.py`, remove the code from `PENDING_APP_CODES` in `scripts/check_i18n.py`, and
 re-read the pages that quote these terms, including the "Settings, Apps" path on the support page.
 
+## Welsh app wording
+
+`app-terms.json` `cy` is copied from the app's Welsh on `feature/welsh-localisation` (Lumoxia/Royal-Game-of-Ur-iOS#102, open when this was written), all ten keys, with none drafted by hand. The app wording may change before that branch merges: run `scripts/sync_app_terms.py` then and rebuild. The app writes to the player informally (`Rho`), the site uses the polite `chi`; the quoted labels are the app's own.
+
 ## Review status
 
 The translations were drafted with AI assistance and have **not** been reviewed by native speakers. Each file records this
 in its `_review` key (`unreviewed`). When a native speaker has checked a language, change it to
 `reviewed by <name>, <date>`.
+
+Welsh (`cy`) is `unreviewed` like the others. A Welsh reader should read first `terms.licence`, `terms.warranty`, `terms.liability` and `terms.law`, which carry legal force. `game.b3` says "Sixteen languages" in every language: it is the number of languages in the app's `LocaleInfo.all` on `feature/welsh-localisation` (Lumoxia/Royal-Game-of-Ur-iOS#102), also the 16 languages in the app's `Localizable.xcstrings`. Update all 16 files together when the app's count changes. The site uses polite `chi` and neutral standard Welsh, one form per string. The footer trademark lines stay in English in every language.
 
 Things a reviewer should look at first: the wording the app does not define (the gear icon and book icon descriptions,
 "board button", "Apps" in the iOS Settings path, the "This website" paragraph on the Privacy page, the month name in the
@@ -68,7 +74,7 @@ To submit a correction, edit the string file and run the steps above, or open an
 Portuguese is written to read naturally in both Brazil and Portugal, so a reviewer from either country should check it.
 Where the two differ (the iOS Settings app is Ajustes in Brazil and Definições in Portugal), both are named or a shared
 word is used; see its `_review` key. Hebrew uses plural or neutral phrasing where it can and masculine imperatives for
-buttons. The "Nine languages" line on the home page describes the app, which does not yet include the six new languages.
+buttons. The "Sixteen languages" line on the home page (`game.b3`) states the app's language count, taken from the app's `LocaleInfo.all` on its Welsh branch; it is the same number as the site's sixteen only because the app lists the same languages.
 
 ## Store attribution
 

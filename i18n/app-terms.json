@@ -178,5 +178,17 @@
     "soundLabel": "소리",
     "shakeLabel": "흔들어서 굴리기",
     "langLabel": "언어:"
+  },
+  "cy": {
+    "title": "Gêm Frenhinol Ur",
+    "modeShortHvc": "Un Chwaraewr",
+    "modeShortHvh": "2 Chwaraewr",
+    "statsLabel": "Ystadegau",
+    "statsReset": "Ailosod yr holl ystadegau",
+    "rules": "Rheolau",
+    "settingsLabel": "Gosodiadau",
+    "soundLabel": "Sain",
+    "shakeLabel": "Ysgwyd i daflu",
+    "langLabel": "Iaith:"
   }
 }

@@ -21,7 +21,7 @@ BEFORE = ROOT / "scripts/fixtures/english-before"
 OLD_DATES = {"en": "25 October 2026", "fr": "25 octobre 2026", "es": "25 de octubre de 2026", "de": "25. Oktober 2026",
              "ar": "25 أكتوبر 2026", "zh": "2026年10月25日", "it": "25 ottobre 2026", "hi": "25 अक्टूबर 2026",
              "tl": "25 Oktubre 2026", "tr": "25 Ekim 2026", "ru": "25 октября 2026", "he": "25 באוקטובר 2026",
-             "pt": "25 de outubro de 2026", "ja": "2026年10月25日", "ko": "2026년 10월 25일"}
+             "pt": "25 de outubro de 2026", "ja": "2026年10月25日", "ko": "2026년 10월 25일", "cy": "25 Hydref 2026"}
 # The home page wording before the App Store link: the English strings that were reworded (for the unchanged-text
 # test) and, per language, the old eyebrow and Contact heading (for the no-coming-soon-for-iOS test).
 OLD_STORE_EN = {"game.now": "Coming soon", "game.eyebrow": "First app, coming soon",
@@ -36,6 +36,7 @@ OLD_ANDROID_SENTENCE = {
     "fr": "La version Android arrive bientôt.", "he": "גרסת Android בקרוב.",
     "hi": "Android संस्करण जल्द आ रहा है।", "it": "La versione Android è in arrivo.",
     "ja": "Android 版は近日公開です。", "ko": "Android 버전은 출시 예정입니다.",
+    "cy": "Mae fersiwn Android yn dod cyn bo hir.",
     "pt": "A versão para Android chega em breve.", "ru": "Версия для Android скоро выйдет.",
     "tl": "Malapit na ang bersyon para sa Android.", "tr": "Android sürümü çok yakında.",
     "zh": "Android 版即将推出。",
@@ -56,17 +57,18 @@ OLD_COMING_SOON = {
     "pt": ("Primeiro app, em breve", "{app:title} chega em breve"),
     "ja": ("最初のアプリ、近日公開", "{app:title} は近日公開"),
     "ko": ("첫 번째 앱, 출시 예정", "{app:title}, 출시 예정"),
+    "cy": ("Yr ap cyntaf, yn dod cyn bo hir", "Mae {app:title} yn dod cyn bo hir"),
 }
 # The "Last updated" date the Privacy page carries now, per language. Update it together with the date in privacy.meta.
 PRIVACY_DATES = {"en": "3 November 2026", "fr": "3 novembre 2026", "es": "3 de noviembre de 2026", "de": "3. November 2026",
                  "ar": "3 نوفمبر 2026", "zh": "2026年11月3日", "it": "3 novembre 2026", "hi": "3 नवंबर 2026",
                  "tl": "3 Nobyembre 2026", "tr": "3 Kasım 2026", "ru": "3 ноября 2026", "he": "3 בנובמבר 2026",
-                 "pt": "3 de novembro de 2026", "ja": "2026年11月3日", "ko": "2026년 11월 3일"}
+                 "pt": "3 de novembro de 2026", "ja": "2026年11月3日", "ko": "2026년 11월 3일", "cy": "3 Tachwedd 2026"}
 # The "Last updated" date of the Terms page, per language: 20 November 2026 in each language's own format.
 TERMS_DATES = {"en": "20 November 2026", "fr": "20 novembre 2026", "es": "20 de noviembre de 2026", "de": "20. November 2026",
                "ar": "20 نوفمبر 2026", "zh": "2026年11月20日", "it": "20 novembre 2026", "hi": "20 नवंबर 2026",
                "tl": "20 Nobyembre 2026", "tr": "20 Kasım 2026", "ru": "20 ноября 2026", "he": "20 בנובמבר 2026",
-               "pt": "20 de novembro de 2026", "ja": "2026年11月20日", "ko": "2026년 11월 20일"}
+               "pt": "20 de novembro de 2026", "ja": "2026年11月20日", "ko": "2026년 11월 20일", "cy": "20 Tachwedd 2026"}
 TERMS = "royal-game-of-ur/terms/"
 TERMS_SECTIONS = ["agree", "licence", "use", "ip", "purchase", "rights", "warranty", "liability", "links", "privacy",
                   "updates", "changes", "publisher", "law", "disputes", "general", "apple", "google", "export", "end",
@@ -562,7 +564,7 @@ class Generated(unittest.TestCase):
             self.assertEqual(own, (ROOT / "assets/music/apple-music" / (l["code"] + ".svg")).is_file(), l["code"])
             expected = f"assets/music/apple-music/{l['code'] if own else 'en'}.svg"
             self.assertIn(expected, self.music_section(l["code"]), l["code"])
-        self.assertEqual(sorted(apple["english_for"]), ["ar", "hi"])
+        self.assertEqual(sorted(apple["english_for"]), ["ar", "cy", "hi"])
 
     def test_missing_apple_badge_is_an_error_unless_listed(self):
         site = build.Site()
@@ -700,7 +702,7 @@ class Generated(unittest.TestCase):
         self.assertFalse((ROOT / "assets/badges/google-play.png").exists())  # moved to google-play/en.png
 
     def test_play_badges_are_distinct_files(self):
-        """Each language resolves to its own existing PNG; the 15 files differ; README records the locale mapping."""
+        """Each language resolves to its own existing PNG; the 16 locale mappings differ; README records the locale mapping."""
         site = build.Site()
         badge = dict(build.PLAYSTORE_BADGE)
         digests = {}
@@ -710,8 +712,12 @@ class Generated(unittest.TestCase):
             path = ROOT / "assets/badges" / rel
             self.assertTrue(path.is_file(), code)
             digests[code] = hashlib.sha256(path.read_bytes()).hexdigest()
-        self.assertEqual(len(digests), 15)
-        self.assertEqual(len(set(digests.values())), len(digests), "two languages share the same badge file")
+        self.assertEqual(len(digests), len(self.langs))
+        english_for = set(badge["english_for"])
+        own = [c for c in digests if c not in english_for]
+        self.assertEqual(len({digests[c] for c in own}), len(own), "two languages share the same badge file")
+        for code in english_for:  # no Google badge: the language shows the English one
+            self.assertEqual(digests[code], digests["en"], code)
         readme = (ROOT / "assets/badges/README.md").read_text(encoding="utf-8")
         for site_code, google_code in (("tl", "fil"), ("he", "iw"), ("pt", "pt-br"), ("zh", "zh-cn")):
             self.assertIn("%s to `%s`" % (site_code, google_code), readme)
@@ -801,9 +807,21 @@ class Generated(unittest.TestCase):
             self.assertEqual(html.count('aria-current="true"'), 1)
             self.assertRegex(html, rf'aria-current="true"[^>]*data-lang="{l["code"]}"|data-lang="{l["code"]}"[^>]*aria-current="true"')
 
-    def test_fifteen_languages_in_order(self):
+    def test_sixteen_languages_in_order(self):
         self.assertEqual([l["code"] for l in self.langs],
-                         ["en", "fr", "es", "de", "ar", "zh", "it", "hi", "tl", "tr", "ru", "he", "pt", "ja", "ko"])
+                         ["en", "fr", "es", "de", "ar", "zh", "it", "hi", "tl", "tr", "ru", "he", "pt", "ja", "ko", "cy"])
+        self.assertEqual(self.out["sitemap.xml"].count("<loc>"), len(self.langs) * len(build.PAGES))
+
+    def test_welsh_page_tags_and_files(self):
+        cy = self.out["cy/index.html"]
+        self.assertIn('<html lang="cy" dir="ltr"', cy)
+        self.assertIn("cy_GB", cy)
+        self.assertIn('<link rel="canonical" href="https://lumoxia.art/cy/" />', cy)
+        self.assertRegex(cy, r'<a[^>]*lang="cy"[^>]*hreflang="cy"|<a[^>]*hreflang="cy"[^>]*lang="cy"')
+        self.assertEqual(cy.count('hreflang="x-default"'), 1)
+        for rel in ("", "royal-game-of-ur/privacy/", "royal-game-of-ur/support/", "royal-game-of-ur/age-suitability/",
+                    "royal-game-of-ur/terms/"):
+            self.assertIn("cy/%sindex.html" % rel, self.out)
 
     def test_japanese_and_korean_script_fonts_and_locales(self):
         ja, ko = self.out["ja/index.html"], self.out["ko/index.html"]
