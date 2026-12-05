@@ -307,6 +307,12 @@ class Site:
                     out.append(f'    <xhtml:link rel="alternate" hreflang="{m["htmlLang"]}" href="{SITE}{address(m["code"], addr)}"/>')
                 out.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{address("en", addr)}"/>')
                 out.append("  </url>")
+        # The hand-written, English-only story page.
+        out.append("  <url>")
+        out.append(f"    <loc>{SITE}/story/</loc>")
+        out.append(f'    <xhtml:link rel="alternate" hreflang="en" href="{SITE}/story/"/>')
+        out.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/story/"/>')
+        out.append("  </url>")
         out.append("</urlset>")
         return "\n".join(out) + "\n"
 

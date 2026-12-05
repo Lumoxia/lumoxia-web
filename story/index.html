@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The harness and the knowledge matter more than the model</title>
+  <meta name="description" content="AWS Kiro as an AI software factory: the harness that structures the work and the knowledge that compounds it. One engineer, five weeks from first commit to two app stores. By Giorgio Orsi." />
+  <meta name="theme-color" content="#0d0b10" />
+  <link rel="canonical" href="https://lumoxia.art/story/" />
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg: #0d0b10;
+      --panel: #19161d;
+      --panel-2: #231f2a;
+      --line: #352f3d;
+      --ink: #f2f1f4;
+      --muted: #b4b0bc;
+      --violet: #8e48ff;
+      --violet-soft: #b99aff;
+      --violet-deep: #723acc;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.7;
+      font-size: 1.0625rem;
+      overflow-wrap: break-word;
+    }
+    a { color: var(--violet-soft); text-underline-offset: 3px; }
+    a:hover { color: #fff; }
+    :focus-visible { outline: 3px solid var(--violet-soft); outline-offset: 3px; border-radius: 4px; }
+    .skip { position: absolute; left: -999px; top: 8px; background: var(--violet); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 10; }
+    .skip:focus { left: 8px; }
+
+    header.top {
+      position: sticky; top: 0; z-index: 5;
+      background: rgba(13, 11, 16, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .bar { max-width: 1040px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 16px; justify-content: space-between; }
+    .bar a.home { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; letter-spacing: 0.08em; font-size: 0.95rem; min-height: 44px; }
+    .bar a.home img { width: 28px; height: 28px; }
+    .bar nav { display: flex; gap: 18px; font-size: 0.92rem; }
+    .bar nav a { color: var(--muted); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+    .bar nav a:hover, .bar nav a[aria-current] { color: #fff; }
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    .hero { padding: 64px 0 40px; text-align: left; position: relative; }
+    .hero::before {
+      content: ""; position: absolute; inset: -40px -20px auto -20px; height: 340px; z-index: -1;
+      background: radial-gradient(60% 100% at 30% 0%, rgba(142, 72, 255, 0.28), transparent 70%);
+    }
+    .ghost { width: 64px; height: 64px; margin-bottom: 18px; animation: bob 5s ease-in-out infinite; }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .eyebrow { color: var(--violet-soft); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.8rem; margin: 0 0 10px; }
+    h1 { font-size: clamp(2rem, 6.5vw, 3.4rem); line-height: 1.1; margin: 0 0 16px; letter-spacing: -0.02em; max-width: 24ch; }
+    .lede { font-size: clamp(1.1rem, 2.6vw, 1.3rem); color: var(--muted); max-width: 40em; margin: 0 0 20px; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin: 0; }
+    .meta strong { color: var(--ink); }
+
+    article { max-width: 720px; margin: 0 auto; padding: 0 20px 64px; }
+    h2 { font-size: clamp(1.45rem, 4vw, 1.9rem); line-height: 1.25; margin: 56px 0 14px; letter-spacing: -0.01em; scroll-margin-top: 72px; }
+    h2::before { content: ""; display: block; width: 36px; height: 4px; border-radius: 4px; background: var(--violet); margin-bottom: 14px; }
+    h3 { font-size: 1.15rem; margin: 28px 0 8px; color: var(--violet-soft); }
+    p { margin: 0 0 1.1em; }
+    ul, ol { padding-inline-start: 1.3em; margin: 0 0 1.2em; }
+    li { margin-bottom: 0.5em; }
+    strong { color: #fff; }
+    code { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-size: 0.9em; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    .thesis { background: linear-gradient(135deg, rgba(142, 72, 255, 0.18), rgba(142, 72, 255, 0.04)); border: 1px solid var(--violet-deep); border-radius: var(--radius); padding: 20px 22px; margin: 0 0 1.4em; font-size: 1.15rem; line-height: 1.55; }
+    .note { background: var(--panel); border-inline-start: 4px solid var(--violet); border-radius: 0 var(--radius) var(--radius) 0; padding: 14px 18px; margin: 0 0 1.2em; color: var(--muted); font-size: 0.97rem; }
+
+    figure { margin: 30px auto; max-width: 960px; }
+    article figure { margin-inline: -20px; }
+    @media (min-width: 1000px) { article figure { margin-inline: -120px; } }
+    figure img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); background: #000; }
+    figcaption { color: var(--muted); font-size: 0.93rem; line-height: 1.55; padding: 10px 20px 0; }
+    figcaption strong { color: var(--violet-soft); }
+    @media (min-width: 1000px) { figcaption { padding-inline: 0; } }
+
+    .steps { counter-reset: s; list-style: none; padding: 0; }
+    .steps li { counter-increment: s; position: relative; padding: 0 0 0 52px; margin-bottom: 1.1em; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--violet); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 0.95rem; }
+
+    .planes { display: grid; gap: 10px; margin: 0 0 1.3em; }
+    .planes .mid { display: grid; gap: 10px; }
+    @media (min-width: 640px) { .planes .mid { grid-template-columns: 1fr 1fr 1fr; } }
+    .plane { background: var(--panel); border: 1px solid var(--violet-deep); border-radius: var(--radius); padding: 12px 16px; font-size: 0.95rem; color: var(--muted); margin: 0; }
+    .plane strong { display: block; color: var(--violet-soft); margin-bottom: 2px; }
+    .plane.spine { border-color: var(--violet); background: linear-gradient(135deg, rgba(142, 72, 255, 0.14), rgba(142, 72, 255, 0.03)); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin: 0 0 1.3em; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--violet-soft); font-weight: 600; }
+    .tablewrap { overflow-x: auto; }
+
+    footer { border-top: 1px solid var(--line); background: var(--panel); padding: 32px 0 44px; color: var(--muted); font-size: 0.9rem; }
+    footer p { margin: 0 0 0.8em; max-width: 60em; }
+
+    @media (max-width: 480px) {
+      body { font-size: 1rem; }
+      .bar a.home span { display: none; }
+      .bar nav { gap: 12px; font-size: 0.85rem; }
+      .hero { padding-top: 40px; }
+      .thesis { padding: 16px; font-size: 1.05rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .ghost { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#story">Skip to the article</a>
+
+  <header class="top">
+    <div class="bar">
+      <a class="home" href="../index.html" aria-label="Lumoxia.Art home">
+        <img src="../assets/mark.svg" alt="" width="28" height="28" />
+        <span>LUMOXIA</span>
+      </a>
+      <nav aria-label="Site">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#game">Game</a>
+        <a href="../index.html#music">Music</a>
+        <a href="./" aria-current="page">Story</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="story">
+    <div class="wrap">
+      <section class="hero">
+        <svg class="ghost" viewBox="0 0 64 64" role="img" aria-label="A friendly violet ghost, an original drawing in the spirit of the Kiro mascot">
+          <path d="M32 4C18 4 8 14.5 8 28v28c0 2.5 2.6 3.9 4.6 2.4l5.2-3.9c1.2-.9 2.9-.9 4.1 0l4.7 3.5c1.2.9 2.8.9 4 0l3.4-2.6c1.2-.9 2.8-.9 4 0l3.4 2.6c1.2.9 2.8.9 4 0l4.7-3.5c1.2-.9 2.9-.9 4.1 0l5.2 3.9c2 1.5 4.6.1 4.6-2.4V28C56 14.5 46 4 32 4z" fill="#8e48ff"/>
+          <ellipse cx="24" cy="28" rx="4" ry="6" fill="#0d0b10"/>
+          <ellipse cx="40" cy="28" rx="4" ry="6" fill="#0d0b10"/>
+        </svg>
+        <p class="eyebrow">Engineering notes</p>
+        <h1>The harness and the knowledge matter more than the model</h1>
+        <p class="lede">AWS Kiro is an AI software factory: spec gates, steering, specialised Bots, curated memory and independent review, run here by one engineer. In five weeks it took the Royal Game of Ur from first commit to approved apps on the App Store and Google Play, in sixteen languages, with its own soundtrack. This page is how.</p>
+        <p class="lede">The project is deliberate. By day I am VP of Engineering at ComplyAdvantage; on nights and weekends I ran this experiment personally, on a real product with real store submissions, because an executive who wants an organisation to adopt the factory pattern should first learn, hands on, what the pattern demands. Lumoxia.Art is the laboratory. The factory is the point.</p>
+        <p class="meta"><strong>Giorgio Orsi</strong>, 5 December 2026</p>
+      </section>
+    </div>
+
+    <article>
+      <h2 id="claim">The claim</h2>
+      <p class="thesis">Swap the model under this setup and the output barely changes. Remove the harness around it and nothing ships. Wipe the knowledge and it ships at day-one speed again. The harness is the structure of judgement: gates, Bots, skills, guardrails, what counts as done. The knowledge is what the factory has learned: facts, lessons, experiences, curated. Models churn every few months. The harness is built once. The knowledge compounds.</p>
+      <p>Here is the argument. A frontier model can write any individual function I needed; raw code generation was never the bottleneck. The bottleneck is process: keeping an agent on the agreed spec, keeping reviewers independent of authors, keeping every claim of "done" checked, keeping corrections alive after the chat ends. Those are system problems, and the system has two legs. The harness is the structure: Kiro's spec workflow, Bots, skills, conductor, work ledger and review agents. The knowledge is what accumulates inside it: steering files, memory facts, lessons, experiences and the knowledge graph, curated by me.</p>
+      <p>This is also why the economics work for one engineer. The expensive part of software is not typing; it is coordination, review and remembering. The harness does the coordination and the remembering mechanically, so I spend my time on the two things it cannot do: decide and sign off.</p>
+
+      <h2 id="proof">The proof</h2>
+      <p>A claim about a factory needs an output. Lumoxia.Art is the case study: it rebuilds ancient games as apps, starting with <em>The Royal Game of Ur</em>, the Mesopotamian race game of about 2600 BC, using Irving Finkel's reconstruction of the rules. Built through the factory:</p>
+      <ul>
+        <li><strong>This website</strong>, lumoxia.art. First commit 17 October 2026. Static, no runtime dependencies, generated from templates and translation files by one Python script, served through GitHub Pages.</li>
+        <li><strong>A native iOS app</strong> in Swift and SwiftUI. The repository starts 16 October 2026 as a web prototype; a full native rewrite replaced it the next day. Fifteen board designs, 24 festive boards that appear on their festival dates, a computer opponent with three difficulty levels, about 300 commits.</li>
+        <li><strong>A native Android app</strong> in a separate repository, built to the same feature set.</li>
+        <li><strong>Both apps approved and live</strong>: on the App Store since 20 November 2026 and on Google Play since 21 November 2026.</li>
+        <li><strong>A soundtrack and album art</strong> on Patreon, made with Google Gemini and ElevenLabs; each board plays its own track.</li>
+        <li><strong>Sixteen languages</strong>: English, French, Spanish, German, Arabic, Chinese, Italian, Hindi, Tagalog, Turkish, Russian, Hebrew, Portuguese, Japanese, Korean and, the newest addition, Welsh.</li>
+      </ul>
+      <div class="note">Five weeks separate the first commit from two approved apps in two stores. That is the pace a factory gives a single engineer.</div>
+      <p>The rest of this page walks through the factory, mechanism by mechanism. Each section states the problem, the mechanism Kiro provides, and what it did on this product.</p>
+
+      <h2 id="spec">Specs with approval gates</h2>
+      <p>The default failure mode of a capable agent is not bad code. It is confident work on the wrong problem. The fix is structural: for anything bigger than a bug fix, work proceeds <strong>requirements, then design, then tasks, then execution</strong>, and the agent stops at each gate until I approve the document. Drafting is cheap for the agent and reading is cheap for me, so the gates move my effort to where it has leverage: before the code exists.</p>
+      <p>The Welsh localisation of this site ran exactly that way. A requirements file arrived with open questions, each carrying a recommended answer so a ruling costs me one word. I made four rulings. Then came a design, then a ten-task plan, and only then implementation. The one time an agent skipped the gates, the factory caught it; that story is below.</p>
+
+      <h2 id="steering">Steering: policy as a file</h2>
+      <p>Any instruction I repeat across chats is a defect in my setup. Steering is a markdown file every session reads, so a rule gets written once and enforced everywhere. Mine fits on a screen: open a branch with a short id, write tests before touching uncovered code, rebase for a linear history, push, open a pull request, wait for review and address it before merging.</p>
+      <figure>
+        <img src="img/steering.webp" width="1400" height="618" loading="lazy" alt="The Steering page in Kiro showing a global file called development-etiquette.md, set to always apply, with bullet rules: open a new git branch, do the work in it, write tests first, rebase frequently, then push and open a pull request and wait for review." />
+        <figcaption><strong>Steering.</strong> One global, always-on rule file. Every session in every repository inherits the same development etiquette, which is why agent number forty behaves like agent number one.</figcaption>
+      </figure>
+      <p>A steering file is code, and I maintain it like code. When several sessions share one checkout they switch each other's branches, so the branching rule evolved to separate git worktrees. The point stands: when policy changes, I change one file, not a habit.</p>
+
+      <h2 id="bots">Specialised Bots</h2>
+      <p>One assistant with everything in its head accumulates context it cannot shed, and context is where agents rot. A Bot in Kiro is an always-on agent with its own memory store, workspace and optionally its own model, so I run narrow ones: a Spec Engineer, a System Designer, a Task Breakdown Engineer, and one review analyst per app store. Narrow scope means less to forget, a clearer definition of done, and memories that stay relevant to the job.</p>
+      <figure>
+        <img src="img/bots.webp" width="1400" height="785" loading="lazy" alt="The Bots page in Kiro showing cards for a default bot, two auto-improvement bots, and custom Bots named Spec Engineer, AppStore Review Analyst, Android Store Review Analyst, System Designer, Task Breakdown Engineer and Governance Condutor. Each card lists its workspace and a private memory store." />
+        <figcaption><strong>Bots.</strong> One specialist per card, each with a private memory store and workspace. The split is the unit of context isolation.</figcaption>
+      </figure>
+
+      <h2 id="skills">Skills and powers</h2>
+      <p>Steering covers policy; skills cover procedure. A skill is a packaged, versioned procedure an agent loads when the task matches: how to run a code review, how to drive the spec workflow, how to record a browser flow as evidence. Powers do the same for tools and integrations. The property that matters is the same as steering's: the procedure is written once, in a file I can diff and fix, instead of living in prompts. When a review skill misses a class of defect, I patch the skill and every future review inherits the patch.</p>
+
+      <h2 id="conductor">The conductor and the work ledger</h2>
+      <p>A goal that outlives one chat needs state that outlives one chat. A conductor splits the goal into items, dispatches each to a worker session, and tracks them in a ledger. Workers report one of four statuses: <em>progress</em>, <em>blocked</em>, <em>question</em> or <em>done</em>. The design decision I value most: <strong>a worker's "done" is a claim, not an acceptance</strong>. The conductor checks it against the item's acceptance condition before the item closes. Agents are confident by construction; the ledger is built to not take their word for it.</p>
+      <figure>
+        <img src="img/conductor-board.webp" width="1118" height="867" loading="lazy" alt="A Kiro chat session titled Welsh site localisation spec with automatic nudge messages saying the requirements, design and tasks are written and waiting for approval, and a Board panel on the right listing two finished worker sessions that wrote requirements.md and design and tasks." />
+        <figcaption><strong>Conductor and board.</strong> The Welsh spec's worker sessions, both finished, and a conductor that keeps asking for my approval instead of starting implementation. The gate holds even when I am slow to answer.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/crew-manager.webp" width="1400" height="831" loading="lazy" alt="The Crew Manager screen in Kiro with four sessions needing input. The visible card is Add Welsh localisation to the Royal Game of Ur iOS app, noting that the first attempt skipped the spec workflow and was corrected, with a suggested next step. A Conductor panel on the right lists what remains open." />
+        <figcaption><strong>Crew Manager.</strong> The operational view: what needs me, what is running, what finished. The visible card records a process violation and its correction in plain text. A status board that hides problems is a liability; this one surfaces them.</figcaption>
+      </figure>
+
+      <h2 id="remote">Long-horizon work: remote crews</h2>
+      <p>A factory is not a chat session, and the difference shows the moment work outgrows one sitting. Real delivery work has a natural duration of hours or days: a localisation sweep across sixteen languages, a store-submission checklist, a soak of review fixes landing one by one. An editor tab is the wrong container for that. So a crew can live in the cloud instead: the work survives the laptop closing, continues overnight, and reports back through the same ledger and the same gates as a worker running beside me.</p>
+      <p>This is where the harness earns its keep a second time, because unattended is only safe when the structure does not loosen with distance. Budgets cap what a crew may spend. Patrol loops check on items that go quiet. A claim of done still meets the acceptance check before anything closes. And approvals are asynchronous by design: when a remote crew reaches a gate, it parks there until I answer, however long that takes. The factory waits at the gate rather than guessing past it, which is exactly what makes it safe to sleep while it runs.</p>
+      <p>The knowledge plane is what makes the distance free. A remote crew loads the same steering, the same skills and the same curated memory as a session on my desk, so being away from the laptop costs no context: a lesson written in the morning binds the crew that runs that night. The measure of a factory is what it finishes while nobody is watching, and the gates are what let nobody be watching.</p>
+
+      <h2 id="memory">Memory, and the curation it demands</h2>
+      <p>A session that forgets its corrections will repeat its mistakes at the same rate forever. Kiro Crew splits persistent memory into three kinds, and the split carries real weight. <strong>Facts</strong> are current truths: an emulator lock protocol, a store identifier. <strong>Lessons</strong> are corrections with teeth: when I tell an agent what it did wrong, the correction becomes a rule loaded into future sessions. <strong>Experiences</strong> are the work log. On the day of the screenshot the global store held 1,069 facts, 154 lessons and 1,322 experiences.</p>
+      <p>The unglamorous part is curation, and it is not optional. A stale fact is worse than no fact, because the agent trusts it. I delete entries that stopped being true and rewrite lessons that overfit to one incident. I treat the memory store the way I treat a test suite: its value is exactly as high as its accuracy.</p>
+      <figure>
+        <img src="img/memory.webp" width="1400" height="950" loading="lazy" alt="The Memory page in Kiro with a dropdown of the shared global memory and member memories for several Bots. Counters read 1,069 facts, 154 lessons and 1,322 experiences. The visible entries record Welsh localisation decisions, such as deriving glossary stems from winning strings and refusing an inconsistent stem." />
+        <figcaption><strong>Memory.</strong> Shared and per-Bot stores; facts, lessons and experiences counted separately. The visible entries are that day's Welsh localisation decisions, including one where an agent refused to add a glossary stem that would have hidden an inconsistency. Counts as of 5 December 2026.</figcaption>
+      </figure>
+      <p>Research gets its own memory: documents plus a knowledge graph, so an agent can query what the research said instead of me pasting it into prompts. The graph below is the technology slice of my background reading on agent harnesses.</p>
+      <figure>
+        <img src="img/knowledge-graph.webp" width="1400" height="518" loading="lazy" alt="A view of the Knowledge graph in Kiro: green nodes for technologies such as Argo Workflows, Dapr Workflow, LangGraph, Amazon Bedrock AgentCore, Claude Agent SDK, MCP and Pydantic AI, joined by thin grey edges." />
+        <figcaption><strong>Knowledge graph.</strong> Entities and relations extracted from sources, queryable by every agent. The technology slice is shown; the full graph has 104 nodes and 98 edges.</figcaption>
+      </figure>
+
+      <h2 id="review">Independent review, human and machine</h2>
+      <p>The agent that wrote a change is the least qualified judge of it, for the same reason authors make poor proofreaders and with higher stakes: an agent reviewing its own work inherits its own assumptions. So review is structurally separated. Every pull request gets a reviewer agent with fresh context and a review procedure, and the verdict lands on the pull request itself. I read the diff and the review both.</p>
+      <figure>
+        <img src="img/issue-radar.webp" width="1400" height="816" loading="lazy" alt="Issue Radar in Kiro showing merged pull request 112 in the Royal Game of Ur Android repository, about edge-to-edge insets on Android 15 and later. The right column shows an auto review that passed, CI runs, labels, branches and 6 commits across 8 files." />
+        <figcaption><strong>Issue Radar.</strong> Pull request 112, Android edge-to-edge insets: automatic review passed, CI listed. The regression work behind it exposed one real defect: on the smallest supported window, the language menu reached under the navigation bar.</figcaption>
+      </figure>
+      <p>Code review reads diffs, not pixels, so a separate Design Critique tool reads screenshots with a reviewer's severity scale. On this app it conceded the board was legible, then found what no logic test will ever see: on scrolled screens the primary roll button and the language toggle were clipped at the viewport edge. One major, three minor, two cosmetic.</p>
+      <figure>
+        <img src="img/design-critique.webp" width="1400" height="987" loading="lazy" alt="The Design Critique screen in Kiro. A summary says the board, token trays and rosette legend are legible, but the viewport cuts off the primary call to action and the language toggle. It lists one major, three minor and two cosmetic issues beside four phone screenshots of the Royal Game of Ur in Spanish." />
+        <figcaption><strong>Design Critique.</strong> A heuristic review of four screens. The major finding, a clipped primary button, is exactly the class of bug that unit tests, type checkers and code reviewers all miss, because none of them look.</figcaption>
+      </figure>
+      <p>When decisions tie rather than fail, I use a cheaper instrument: a <strong>worker grill</strong>. Two agents argue opposite priorities for a round (idiom first versus consistency first, for three contested Welsh strings), a moderator settles what remains, and the outcome is written to a brief. A few minutes of structured disagreement, and the tie-break has reasons on record instead of a coin flip.</p>
+
+      <h2 id="research">Research as a workflow, not a chat</h2>
+      <p>Questions too broad for one context window run as workflows: a plan step decomposes the question, small investigator agents explore in parallel, and a synthesis step checks for gaps before proposing follow-ups. The run below is the prior-art research on this studio's name and logo: 55 investigators across name clearance, visual prior art, trademark registers and provenance, 71 findings with severities, done before the brand shipped. Material ready for a lawyer, produced in an afternoon.</p>
+      <figure>
+        <img src="img/workflows.webp" width="1400" height="967" loading="lazy" alt="The Workflows screen in Kiro showing four research runs, three finished and one failed. The selected run is expanded as a tree: a plan step, then an explore step with 55 agents investigating name clearance, visual prior art, trademarks and provenance, each with a duration." />
+        <figcaption><strong>Workflows.</strong> A research run as a tree: plan, explore with 55 agents, synthesis checks, follow-ups, each timed.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/research-findings.webp" width="1400" height="796" loading="lazy" alt="A completed research campaign in Kiro titled run a prior art research on the logo of lumoxia.art, reporting cycle 71 of 50 and 71 findings, with options to continue, fork and challenge, and a list of findings each rated Moderate." />
+        <figcaption><strong>Research campaign.</strong> The logo prior-art campaign: 71 findings, each with a severity, with fork and challenge options.</figcaption>
+      </figure>
+      <p>Market research came first, in early October 2026, before the first native commit: US App Store competition, audience size, pricing. The campaigns priced the niche at about 1,000 to 2,000 units a year at a $2.99 one-time price, with upside from press or featuring. The research recommended a paid app with no in-app purchases; I shipped free-to-play with one purchase unlocking every board and stone colour. Research is an input with a date on it. The call is mine, and the factory makes that division explicit: agents propose, with a recommended answer on every open question, and I decide.</p>
+
+      <h2 id="localisation">Localisation as a pipeline</h2>
+      <p>Sixteen languages for a one-person studio only works if translation is a pipeline with gates, not a favour from a model. A script enforces that every language has identical keys, tags and tokens, and that no translation contains a dash character the house style forbids. Every language ships through the same machinery, so adding the sixteenth costs about what the sixth did.</p>
+      <p>Welsh, the sixteenth, shows the pipeline at full depth: three models translated independently, a blind vote settled the 158 contested entries, and a glossary check ran as a post-vote gate. The gate has teeth: an agent refused to add one accepted stem because it would have hidden an inconsistency. Welsh merged into the site on 5 December 2026, the same day its spec was approved.</p>
+
+      <h2 id="browser">A browser the agent can drive</h2>
+      <p>Shipping music and apps is mostly web forms: a distributor for the album, App Store Connect, the Google Play Console. For these, Kiro drives Playwright attached to my own signed-in Chrome through its extension. The agent works inside a session that is already authenticated; it never sees a password, and I keep the logins, the two-factor prompts and every final confirmation. A standing rule governs it: while working in a live account, nothing is saved, submitted or confirmed without my click.</p>
+      <ul>
+        <li><strong>Distribution.</strong> A research campaign compared fifteen artist distributors and recommended Catapult. Kiro then drove the Catapult Distribution submission forms for the album release.</li>
+        <li><strong>The live website.</strong> After every user-visible merge, an agent opens the real site in a real browser and checks the result: the Google Play badge after pull request 27, the App Store listing and a Patreon post editor while the store links were wired in. Debugging happens against the page users see, not a local approximation.</li>
+        <li><strong>Store consoles.</strong> Kiro drove the App Store Connect and Google Play Console forms and workflows: screenshots in every required size, metadata in each language, in-app purchase localisations, TestFlight text, release notes.</li>
+      </ul>
+      <p>Automation absorbs the typing, not the responsibility. Anything that publishes or spends money waits for a human click, by design and not by accident.</p>
+
+      <h2 id="langfuse">Measuring the harness, outside Kiro</h2>
+      <p>If the harness is the asset, changes to it deserve the same rigour as changes to code. Outside Kiro, I run experiments in Langfuse: the same tasks against two versions of a skill, a tool or a harness configuration, and a change earns its place by what the traces show. Tuning by feel is how a harness accretes superstition; tuning by experiment is how it compounds.</p>
+
+      <h2 id="workflow">The end-to-end loop</h2>
+      <ol class="steps">
+        <li><strong>Research first</strong>, with dated numbers, because store data goes stale.</li>
+        <li><strong>Scope.</strong> I decide what the first version is and is not.</li>
+        <li><strong>Specify.</strong> Requirements, design, tasks, each gated on my approval.</li>
+        <li><strong>Branch and cover.</strong> Steering forces a branch and tests before uncovered code changes.</li>
+        <li><strong>Build in parallel only when safe.</strong> One worker per task; concurrent workers only on disjoint files.</li>
+        <li><strong>Review independently.</strong> A fresh-context agent reads the diff against the spec; I read both.</li>
+        <li><strong>Merge and ship.</strong> Pull request, CI, my merge, then store assets per language. No agent pushes to <code>main</code>.</li>
+        <li><strong>Localise through the pipeline</strong>, glossary gates and large-text checks included.</li>
+        <li><strong>Feed corrections back into memory</strong>, so a mistake costs once.</li>
+      </ol>
+      <p>Two operational rules round it out. When a tool needs an approval and I am away, the agent stops and reports rather than retrying into silence. And shared hardware is locked: workers take a lock on the one Android emulator, boot one device, run one test class at a time, and release it.</p>
+
+      <h2 id="catches">What the factory catches</h2>
+      <p>Enterprise-grade does not mean nothing goes wrong. It means the system finds problems before customers do, and keeps the record. A sample from one week:</p>
+      <ol>
+        <li><strong>An agent skipped the spec workflow.</strong> The first Welsh attempt went straight to implementation. I stopped it at turn three, the work restarted under the gates, and the correction became a stored lesson every future session loads. The Crew Manager screenshot above shows the record, in plain text, on the board.</li>
+        <li><strong>The primary button rendered off screen.</strong> Design Critique found the roll button and language toggle clipped on scrolled screens, a defect invisible to every logic test. Screenshot review is now part of UI acceptance.</li>
+        <li><strong>The language menu sat under the navigation bar</strong> on the smallest supported Android window. Found by an edge-to-edge regression matrix before any user saw it. The matrix stays.</li>
+        <li><strong>A review run produced no findings record.</strong> The system flagged it as a failure rather than passing silence off as approval, and the change got its review through another route. A review pipeline needs a failure mode distinct from "no findings", and this one has it.</li>
+      </ol>
+
+      <h2 id="architecture">The reference architecture</h2>
+      <p>Lumoxia is the solo-scale proof. The same pattern, written up as a reference architecture for an engineering organisation, is what the experiment was for, and its elements do not depend on scale. Any AI software factory has to adopt them.</p>
+
+      <h3>Principles</h3>
+      <ul>
+        <li><strong>A deterministic workflow with bounded agent loops.</strong> A durable workflow owns the lifecycle from intake to release. Agents loop only inside bounded steps, in isolated sandboxes. The workflow is the product; the agents are interchangeable labour inside it.</li>
+        <li><strong>Gates in deterministic tools.</strong> Risk-tiered approvals are enforced by pipelines and policy engines, never by prompts. Every approval binds to a commit, and every action leaves a receipt in a commit-pinned evidence bundle.</li>
+        <li><strong>Everything in version control.</strong> Specs, decisions, code and context are versioned, so the factory is auditable end to end and a workflow can be replayed with the same outcome.</li>
+        <li><strong>A closed loop after launch.</strong> Production signals are triaged and routed once: defects to engineering, outcome metrics to product, learnings to a curated memory.</li>
+        <li><strong>Improvement only against a baseline.</strong> Delivery metrics are baselined before anything changes, and a change claims credit only against its baseline.</li>
+      </ul>
+
+      <h3>The five planes</h3>
+      <p>The architecture organises the factory into five planes. Three form the spine of every change; two surround it.</p>
+      <div class="planes" role="group" aria-label="The five planes of an AI software factory">
+        <p class="plane spine"><strong>Control plane</strong> Accepts only ready work, runs the durable workflows, the spec refinement and the approval gates.</p>
+        <div class="mid">
+          <p class="plane"><strong>Knowledge plane</strong> Shared engineering context, repository context, curated memory, retrieval over approved content only, living documentation regenerated as code merges.</p>
+          <p class="plane spine"><strong>Execution plane</strong> Sandboxed workers with a coding harness inside, a model gateway with budgets and attribution, default-deny egress.</p>
+          <p class="plane"><strong>Governance plane</strong> Policy and gates by risk tier, a verification pipeline of tests and security scans, receipts for every approval.</p>
+        </div>
+        <p class="plane spine"><strong>Evidence plane</strong> A commit-pinned evidence bundle per change, an audit store kept apart from operational telemetry, a read-only measurement interface. Every component in every other plane reports here.</p>
+      </div>
+
+      <h3>The human gates</h3>
+      <p>Autonomy is earned at gates, and the gates sit where being wrong is expensive: triage, specification, system design, task breakdown, code review, release, and the curation of what the factory remembers. An approval advances the workflow; a denial loops the work or hands it to a person. Both outcomes are recorded and become evaluation data for that gate, so human supervision is progressively replaced by machine gates, with humans as the final fallback rather than the default reviewer of everything.</p>
+
+      <h3>The guardrails</h3>
+      <p>Layered like slices of Swiss cheese: each one can fail, and the holes must not line up.</p>
+      <ul>
+        <li>The identity that authors a change never reviews or releases it, and an agent never reviews its own output.</li>
+        <li>Every irreversible action is preceded by human approval.</li>
+        <li>No path reaches merge or deploy without the gate its risk tier requires, and an agent sees only the actions its current workflow state allows.</li>
+        <li>Loop, iteration and cost limits always escalate to a person instead of running on.</li>
+        <li>Sandboxes hold no production credentials and reach only approved model endpoints.</li>
+        <li>Agents propose memory; a person approves, edits or deletes it. Untrusted agents cannot write to memory at all.</li>
+        <li>Read-heavy work fans out across subagents, but every change has exactly one writer in its own workspace.</li>
+      </ul>
+
+      <h3>The metrics</h3>
+      <p>The north-star measure is the fraction of all accepted work that an agent performed and a gate accepted: it rises only when agents do more <em>and</em> the gates still say yes. Around it sit the operational dials: how often a person has to intervene, the rework ratio, the time from intake to spec, to design, to tasks; lead and cycle time; incident frequency and recovery; the decay rate of the knowledge base; the fully loaded cost per step and per gate. Two rules keep the numbers honest. Measurement is owned outside the team that builds the factory. And a readiness ladder gates autonomy itself: a repository earns agent autonomy by being documented and standardised first, so autonomy is never read into a codebase that is not ready for it.</p>
+
+      <h3>Kiro, mapped to the planes</h3>
+      <p>The bridge between the reference architecture and this case study is direct: Kiro is the five planes at solo scale.</p>
+      <div class="tablewrap">
+        <table>
+          <tr><th>Plane</th><th>In Kiro, on this product</th></tr>
+          <tr><td>Control</td><td>The conductor, the work ledger and the spec workflow: work enters as items, advances through requirements, design and tasks, and stops at every gate for me.</td></tr>
+          <tr><td>Execution</td><td>Worker sessions, one per item, in isolated worktrees, with locks on shared hardware and a stop-and-report rule when an approval is missing.</td></tr>
+          <tr><td>Knowledge</td><td>Steering files, skills, the knowledge graph and the three-way memory store, with me as the curation queue.</td></tr>
+          <tr><td>Governance</td><td>Independent reviewer agents, Design Critique, author-never-merges, and no agent push to <code>main</code>.</td></tr>
+          <tr><td>Evidence</td><td>The board and the ledger record every claim and its check; test results are pinned to the commit they ran on; reviews land on the pull request itself.</td></tr>
+        </table>
+      </div>
+      <p>The difference between this setup and the organisational one is scale, not kind. Where the reference architecture staffs a measurement function and a curation queue, here both are me. That substitution is exactly what the experiment was designed to expose: every role the solo factory collapses into one person is a role the organisational factory must name, staff and measure. You learn that by running the factory, not by reading about it.</p>
+
+      <h2 id="takeaway">Takeaways</h2>
+      <p>Three, each arguable.</p>
+      <ul>
+        <li><strong>Buy the model, build the harness, grow the knowledge.</strong> The model is a commodity on a fast depreciation curve. The harness encodes your judgement and survives every model swap; the knowledge it accumulates is what gets faster with use. Effort spent there compounds; effort spent prompt-tuning a specific model does not.</li>
+        <li><strong>Generation is cheap; verification is the product.</strong> Every mechanism on this page that earned its keep is a checking mechanism: approval gates, independent reviewers, a critique tool that looks at pixels, a ledger that treats "done" as a claim. An agent setup with more generators than checkers is a demo.</li>
+        <li><strong>Treat corrections as code.</strong> A correction that lives in a chat dies with the chat. A correction in a steering file, a skill or a lesson store is a patch applied to every future session. The difference between those two is the difference between using agents and running a factory.</li>
+      </ul>
+
+      <h2 id="asset">The compounding asset</h2>
+      <p>The model is rented. The harness is built once. The knowledge is the only part that compounds. Every correction becomes a lesson the next session loads; every run becomes experience; curation keeps the store sharp, because a memory that lies is worse than none. The counters on the Memory screen above are not a statistic. They are the factory's balance sheet.</p>
+      <p>A factory that forgets relearns at full price, every day, forever. A factory that remembers gets faster every week on the same model and the same prompts: the emulator protocol it learned in October still holds in December, the spec-skip correction from one Welsh session now binds every session, and the glossary rule one agent refused to break was written by another. None of that is in any model. All of it is in the store.</p>
+      <p>Which is the real shift in the job. Month by month I write less code and curate more knowledge: accept this lesson, delete that stale fact, tighten that steering rule. The code is the factory's output. What the factory knows is its edge, and it is the one asset nobody else can rent.</p>
+
+      <p><a href="../index.html#game">See the game</a> or <a href="../index.html#music">listen to the music</a>.</p>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Lumoxia.Art</strong> is one engineer, Giorgio Orsi, plus the factory described above. It rebuilds ancient games as apps.</p>
+      <p>Screenshots are from my own Kiro setup. The ghost on this page is an original drawing in a similar spirit, not the Kiro logo. Kiro is a product of Amazon Web Services; Lumoxia.Art is not affiliated with or endorsed by it.</p>
+      <p>Written with the factory, edited and signed by me.</p>
+    </div>
+  </footer>
+</body>
+</html>
