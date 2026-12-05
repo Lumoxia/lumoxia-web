@@ -712,11 +712,12 @@ class Generated(unittest.TestCase):
             path = ROOT / "assets/badges" / rel
             self.assertTrue(path.is_file(), code)
             digests[code] = hashlib.sha256(path.read_bytes()).hexdigest()
-        self.assertEqual(len(digests), 16)
+        self.assertEqual(len(digests), len(self.langs))
         english_for = set(badge["english_for"])
-        self.assertEqual(len(set(digests.values())), len(digests) - len(english_for), "two languages share the same badge file")
-        self.assertIn("cy", english_for)  # Google publishes no Welsh badge
-        self.assertEqual(digests["cy"], digests["en"])
+        own = [c for c in digests if c not in english_for]
+        self.assertEqual(len({digests[c] for c in own}), len(own), "two languages share the same badge file")
+        for code in english_for:  # no Google badge: the language shows the English one
+            self.assertEqual(digests[code], digests["en"], code)
         readme = (ROOT / "assets/badges/README.md").read_text(encoding="utf-8")
         for site_code, google_code in (("tl", "fil"), ("he", "iw"), ("pt", "pt-br"), ("zh", "zh-cn")):
             self.assertIn("%s to `%s`" % (site_code, google_code), readme)
@@ -809,7 +810,7 @@ class Generated(unittest.TestCase):
     def test_sixteen_languages_in_order(self):
         self.assertEqual([l["code"] for l in self.langs],
                          ["en", "fr", "es", "de", "ar", "zh", "it", "hi", "tl", "tr", "ru", "he", "pt", "ja", "ko", "cy"])
-        self.assertEqual(len(self.out["sitemap.xml"].split("<loc>")) - 1, 80)
+        self.assertEqual(self.out["sitemap.xml"].count("<loc>"), len(self.langs) * len(build.PAGES))
 
     def test_welsh_page_tags_and_files(self):
         cy = self.out["cy/index.html"]
