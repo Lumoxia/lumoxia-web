@@ -351,13 +351,15 @@ class Generated(unittest.TestCase):
                 album = lambda t: t.replace("{{album}}", build.ALBUM_TITLE)
                 added = [html.unescape(album(en[k])) for k in ("nav.music", "music.h", "music.p1", "music.p2",
                                                                "music.links.label", "footer.music",
-                                                               "contact.patreon.btn", "footer.patreon")]
+                                                               "footer.patreon")]
                 added.append(build.ALBUM_TITLE)
                 added += [album(en["music.link"]).replace("{service}", s["name"]) for s in build.MUSIC_SERVICES]
                 cleaned = []
                 for t in after:
-                    if t == en["footer.patreon"] and cleaned and cleaned[-1] == "\u00b7":
-                        cleaned.pop()  # the separator in front of the Patreon footer link
+                    if t in (en["footer.patreon"], "Instagram", "X") and cleaned and cleaned[-1] == "\u00b7":
+                        cleaned.pop()  # the separator in front of the Patreon, Instagram and X footer links
+                    if t in ("Instagram", "X"):
+                        continue  # brand names, kept out of `added` because "X" would match inside other words
                     for v in sorted(added, key=len, reverse=True):
                         t = t.replace(v, "").strip()
                     if t:
@@ -456,7 +458,7 @@ class Generated(unittest.TestCase):
             self.assertLess(text.index('id="music"'), text.index('id="founder"'), l["code"])
             self.assertIn('href="#music"', text, l["code"])
             links = re.findall(r'<a [^>]*href="https://www\.patreon\.com/[^"]*"[^>]*>', text)
-            self.assertEqual(len(links), 2, l["code"])  # contact button, footer link
+            self.assertEqual(len(links), 1, l["code"])  # footer link only
             for a in links:
                 self.assertIn('href="https://www.patreon.com/lumoxia_art"', a)
                 self.assertIn('target="_blank"', a)
@@ -477,6 +479,27 @@ class Generated(unittest.TestCase):
             row = re.search(r'<div class="cta"[^>]*>', contact)
             self.assertIsNotNone(row, l["code"])
             self.assertNotIn("style=", row.group(0), l["code"])
+
+    def test_contact_band_has_only_github_and_footer_has_secondary_links(self):
+        for l in self.langs:
+            code = l["code"]
+            strings = self.site.strings[code]
+            for key in ("contact.lead", "contact.patreon", "contact.patreon.btn"):
+                self.assertNotIn(key, strings, code + key)
+            prefix = "" if code == "en" else code + "/"
+            text = self.out[prefix + "index.html"]
+            band = text[text.index('id="contact"'):text.index("</section>", text.index('id="contact"'))]
+            self.assertEqual(band.count('class="btn'), 1, code)
+            self.assertIn("github.com/Lumoxia", band, code)
+            self.assertNotIn("patreon.com", band, code)
+            footer = text[text.index('<footer'):]
+            links = re.findall(r'<a href="([^"]+)"[^>]*>([^<]*)</a>', footer)
+            hrefs = [h for h, _ in links]
+            order = ["https://github.com/Lumoxia", build.PATREON_URL, "https://www.instagram.com/lumoxia.art/",
+                     "https://x.com/lumoxia_art"]
+            self.assertEqual([hrefs.index(h) for h in order], sorted(hrefs.index(h) for h in order), code)
+            for url, label in (("https://www.instagram.com/lumoxia.art/", "Instagram"), ("https://x.com/lumoxia_art", "X")):
+                self.assertIn(f'<a href="{url}" target="_blank" rel="noopener">{label}</a>', footer, code)
 
     def test_cta_rows_are_centred(self):
         css = (ROOT / "styles.css").read_text()
