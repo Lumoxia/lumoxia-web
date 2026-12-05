@@ -1600,4 +1600,9 @@
     <xhtml:link rel="alternate" hreflang="cy" href="https://lumoxia.art/cy/royal-game-of-ur/terms/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumoxia.art/royal-game-of-ur/terms/"/>
   </url>
+  <url>
+    <loc>https://lumoxia.art/story/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumoxia.art/story/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumoxia.art/story/"/>
+  </url>
 </urlset>

@@ -852,7 +852,8 @@ class Generated(unittest.TestCase):
     def test_sixteen_languages_in_order(self):
         self.assertEqual([l["code"] for l in self.langs],
                          ["en", "fr", "es", "de", "ar", "zh", "it", "hi", "tl", "tr", "ru", "he", "pt", "ja", "ko", "cy"])
-        self.assertEqual(self.out["sitemap.xml"].count("<loc>"), len(self.langs) * len(build.PAGES))
+        # every localised page, plus the hand-written English-only story page
+        self.assertEqual(self.out["sitemap.xml"].count("<loc>"), len(self.langs) * len(build.PAGES) + 1)
 
     def test_welsh_page_tags_and_files(self):
         cy = self.out["cy/index.html"]
@@ -907,7 +908,8 @@ class Generated(unittest.TestCase):
                     continue
                 target = (ROOT / u.lstrip("/")) if u.startswith("/") else (here / u)
                 key = str(target.resolve().relative_to(ROOT.resolve()))
-                ok = target.is_file() or key in self.out or (key + "/index.html") in self.out or \
+                ok = target.is_file() or (target / "index.html").is_file() or key in self.out or \
+                     (key + "/index.html") in self.out or \
                      (target.is_dir() and (key.rstrip("/") + "/index.html") in self.out) or \
                      str(Path(key) / "index.html") in self.out or (key == "." and "index.html" in self.out)
                 self.assertTrue(ok, f"{path}: broken link {m.group(1)}")
@@ -1001,6 +1003,81 @@ class Generated(unittest.TestCase):
             f = ROOT / path
             self.assertTrue(f.exists(), f"{path} not committed; run python3 scripts/build.py")
             self.assertEqual(f.read_text("utf-8"), text, f"{path} is stale; run python3 scripts/build.py")
+
+
+class StoryRefs(HTMLParser):
+    """Collects the references the story-page tests check: images, links, headings, scripts and stylesheets."""
+
+    def __init__(self):
+        super().__init__()
+        self.imgs = []  # (src, alt)
+        self.anchors = []  # href
+        self.h1 = 0
+        self.scripts = 0
+        self.stylesheets = 0
+        self.srcs = []  # every src attribute on any tag
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if "src" in a:
+            self.srcs.append(a.get("src") or "")
+        if tag == "img":
+            self.imgs.append((a.get("src") or "", a.get("alt")))
+        elif tag == "h1":
+            self.h1 += 1
+        elif tag == "script":
+            self.scripts += 1
+        elif tag == "link" and "stylesheet" in (a.get("rel") or ""):
+            self.stylesheets += 1
+        elif tag == "a":
+            self.anchors.append(a.get("href") or "")
+
+
+class StoryPage(unittest.TestCase):
+    """The hand-written, English-only story page: references resolve and the page stays self-contained."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.dir = ROOT / "story"
+        cls.refs = StoryRefs()
+        cls.refs.feed((cls.dir / "index.html").read_text("utf-8"))
+
+    def resolve(self, href):
+        """The file a story-page relative reference points at (directories mean their index.html)."""
+        path = (self.dir / urllib.parse.urlparse(href).path).resolve()
+        return path / "index.html" if path.is_dir() else path
+
+    def test_every_image_is_local_resolves_and_has_alt(self):
+        self.assertTrue(self.refs.imgs)
+        for src, alt in self.refs.imgs:
+            self.assertFalse(src.startswith(("http:", "https:", "//")), src)
+            self.assertTrue(self.resolve(src).exists(), src)
+            # every image declares alt; the content figures (story screenshots) must describe themselves,
+            # while a decorative image may declare alt="" by the usual convention
+            self.assertIsNotNone(alt, f"{src} has no alt attribute")
+            if src.startswith("img/"):
+                self.assertTrue(alt.strip(), f"{src} has empty alt text")
+
+    def test_every_local_link_resolves(self):
+        checked = 0
+        for href in self.refs.anchors:
+            self.assertTrue(href)
+            if href.startswith(("http:", "https:", "mailto:", "#")):
+                continue
+            self.assertTrue(self.resolve(href).exists(), href)
+            checked += 1
+        self.assertGreater(checked, 0)
+
+    def test_exactly_one_h1(self):
+        self.assertEqual(self.refs.h1, 1)
+
+    def test_no_external_runtime_requests(self):
+        # The PR states the page makes no external requests: no scripts, no external stylesheets,
+        # and nothing loaded through a src attribute from the network.
+        self.assertEqual(self.refs.scripts, 0)
+        self.assertEqual(self.refs.stylesheets, 0)
+        for src in self.refs.srcs:
+            self.assertFalse(src.startswith(("http:", "https:", "//")), src)
 
 
 class Detect(unittest.TestCase):
