@@ -344,7 +344,13 @@ class Generated(unittest.TestCase):
                  ("support", "royal-game-of-ur/support/index.html")]
         for name, rel in pairs:
             before = visible((BEFORE / PAGES[name]).read_text("utf-8"))
-            after = visible(self.out[rel])
+            page = self.out[rel]
+            if name == "index":
+                # the Instagram and X footer links, removed by exact href together with their separator
+                for url in ("https://www.instagram.com/lumoxia.art/", "https://x.com/lumoxia_art"):
+                    page, n = re.subn(r'\s*&middot;\s*<a href="%s"[^>]*>[^<]*</a>' % re.escape(url), "", page)
+                    self.assertEqual(n, 1, url)
+            after = visible(page)
             if name == "index":
                 # the intended additions: Music section with the album links, Patreon button and footer link
                 en = self.site.strings["en"]
@@ -356,10 +362,8 @@ class Generated(unittest.TestCase):
                 added += [album(en["music.link"]).replace("{service}", s["name"]) for s in build.MUSIC_SERVICES]
                 cleaned = []
                 for t in after:
-                    if t in (en["footer.patreon"], "Instagram", "X") and cleaned and cleaned[-1] == "\u00b7":
-                        cleaned.pop()  # the separator in front of the Patreon, Instagram and X footer links
-                    if t in ("Instagram", "X"):
-                        continue  # brand names, kept out of `added` because "X" would match inside other words
+                    if t == en["footer.patreon"] and cleaned and cleaned[-1] == "\u00b7":
+                        cleaned.pop()  # the separator in front of the Patreon footer link
                     for v in sorted(added, key=len, reverse=True):
                         t = t.replace(v, "").strip()
                     if t:
@@ -499,15 +503,20 @@ class Generated(unittest.TestCase):
             order = ["https://github.com/Lumoxia", build.PATREON_URL, "https://www.instagram.com/lumoxia.art/",
                      "https://x.com/lumoxia_art"]
             self.assertEqual([hrefs.index(h) for h in order], sorted(hrefs.index(h) for h in order), code)
-            rows = re.findall(r"<p>\s*(<a href=.*?)</p>", footer, re.S)
-            self.assertEqual(len(rows), 2, code)  # social row, then legal row
-            self.assertIn("lumoxia.art", rows[0], code)
-            self.assertIn("x.com/lumoxia_art", rows[0], code)
-            self.assertNotIn("age-suitability", rows[0], code)
-            self.assertIn("age-suitability", rows[1], code)
-            self.assertIn("/terms/", rows[1], code)
+            box = re.search(r'<div class="footer-links">(.*?)</div>', footer, re.S)
+            self.assertIsNotNone(box, code)
+            social = re.search(r'<p class="footer-social">(.*?)</p>', box.group(1), re.S)
+            legal = re.search(r'<p class="footer-legal">(.*?)</p>', box.group(1), re.S)
+            self.assertIsNotNone(social, code)
+            self.assertIsNotNone(legal, code)
+            self.assertEqual(re.findall(r'href="([^"]+)"', social.group(1)),
+                             ["https://lumoxia.art", "https://github.com/Lumoxia", build.PATREON_URL,
+                              "https://www.instagram.com/lumoxia.art/", "https://x.com/lumoxia_art"], code)
+            self.assertEqual([h.split("/")[-2] for h in re.findall(r'href="([^"]+)"', legal.group(1))],
+                             ["age-suitability", "terms"], code)
             for url, label in (("https://www.instagram.com/lumoxia.art/", "Instagram"), ("https://x.com/lumoxia_art", "X")):
-                self.assertIn(f'<a href="{url}" target="_blank" rel="noopener">{label}</a>', footer, code)
+                self.assertIn(f'<a href="{url}" target="_blank" rel="noopener" aria-label="Lumoxia on {label}">{label}</a>',
+                              footer, code)
 
     def test_cta_rows_are_centred(self):
         css = (ROOT / "styles.css").read_text()
