@@ -90,6 +90,13 @@
     .steps li { counter-increment: s; position: relative; padding: 0 0 0 52px; margin-bottom: 1.1em; }
     .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--violet); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 0.95rem; }
 
+    .planes { display: grid; gap: 10px; margin: 0 0 1.3em; }
+    .planes .mid { display: grid; gap: 10px; }
+    @media (min-width: 640px) { .planes .mid { grid-template-columns: 1fr 1fr 1fr; } }
+    .plane { background: var(--panel); border: 1px solid var(--violet-deep); border-radius: var(--radius); padding: 12px 16px; font-size: 0.95rem; color: var(--muted); margin: 0; }
+    .plane strong { display: block; color: var(--violet-soft); margin-bottom: 2px; }
+    .plane.spine { border-color: var(--violet); background: linear-gradient(135deg, rgba(142, 72, 255, 0.14), rgba(142, 72, 255, 0.03)); }
+
     table { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin: 0 0 1.3em; }
     th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
     th { color: var(--violet-soft); font-weight: 600; }
@@ -138,6 +145,7 @@
         <p class="eyebrow">Engineering notes</p>
         <h1>The harness matters more than the model</h1>
         <p class="lede">AWS Kiro is an AI software factory: spec gates, steering, specialised Bots, curated memory and independent review, run here by one engineer. In five weeks it took the Royal Game of Ur from first commit to approved apps on the App Store and Google Play, in sixteen languages, with its own soundtrack. This page is how.</p>
+        <p class="lede">The project is deliberate. By day I am VP of Engineering at ComplyAdvantage; on nights and weekends I ran this experiment personally, on a real product with real store submissions, because an executive who wants an organisation to adopt the factory pattern should first learn, hands on, what the pattern demands. Lumoxia.Art is the laboratory. The factory is the point.</p>
         <p class="meta"><strong>Giorgio Orsi</strong>, 5 December 2026</p>
       </section>
     </div>
@@ -270,6 +278,62 @@
         <li><strong>The language menu sat under the navigation bar</strong> on the smallest supported Android window. Found by an edge-to-edge regression matrix before any user saw it. The matrix stays.</li>
         <li><strong>A review run produced no findings record.</strong> The system flagged it as a failure rather than passing silence off as approval, and the change got its review through another route. A review pipeline needs a failure mode distinct from "no findings", and this one has it.</li>
       </ol>
+
+      <h2 id="architecture">The reference architecture</h2>
+      <p>Lumoxia is the solo-scale proof. The same pattern, written up as a reference architecture for an engineering organisation, is what the experiment was for, and its elements do not depend on scale. Any AI software factory has to adopt them.</p>
+
+      <h3>Principles</h3>
+      <ul>
+        <li><strong>A deterministic workflow with bounded agent loops.</strong> A durable workflow owns the lifecycle from intake to release. Agents loop only inside bounded steps, in isolated sandboxes. The workflow is the product; the agents are interchangeable labour inside it.</li>
+        <li><strong>Gates in deterministic tools.</strong> Risk-tiered approvals are enforced by pipelines and policy engines, never by prompts. Every approval binds to a commit, and every action leaves a receipt in a commit-pinned evidence bundle.</li>
+        <li><strong>Everything in version control.</strong> Specs, decisions, code and context are versioned, so the factory is auditable end to end and a workflow can be replayed with the same outcome.</li>
+        <li><strong>A closed loop after launch.</strong> Production signals are triaged and routed once: defects to engineering, outcome metrics to product, learnings to a curated memory.</li>
+        <li><strong>Improvement only against a baseline.</strong> Delivery metrics are baselined before anything changes, and a change claims credit only against its baseline.</li>
+      </ul>
+
+      <h3>The five planes</h3>
+      <p>The architecture organises the factory into five planes. Three form the spine of every change; two surround it.</p>
+      <div class="planes" role="group" aria-label="The five planes of an AI software factory">
+        <p class="plane spine"><strong>Control plane</strong> Accepts only ready work, runs the durable workflows, the spec refinement and the approval gates.</p>
+        <div class="mid">
+          <p class="plane"><strong>Knowledge plane</strong> Shared engineering context, repository context, curated memory, retrieval over approved content only, living documentation regenerated as code merges.</p>
+          <p class="plane spine"><strong>Execution plane</strong> Sandboxed workers with a coding harness inside, a model gateway with budgets and attribution, default-deny egress.</p>
+          <p class="plane"><strong>Governance plane</strong> Policy and gates by risk tier, a verification pipeline of tests and security scans, receipts for every approval.</p>
+        </div>
+        <p class="plane spine"><strong>Evidence plane</strong> A commit-pinned evidence bundle per change, an audit store kept apart from operational telemetry, a read-only measurement interface. Every component in every other plane reports here.</p>
+      </div>
+
+      <h3>The human gates</h3>
+      <p>Autonomy is earned at gates, and the gates sit where being wrong is expensive: triage, specification, system design, task breakdown, code review, release, and the curation of what the factory remembers. An approval advances the workflow; a denial loops the work or hands it to a person. Both outcomes are recorded and become evaluation data for that gate, so human supervision is progressively replaced by machine gates, with humans as the final fallback rather than the default reviewer of everything.</p>
+
+      <h3>The guardrails</h3>
+      <p>Layered like slices of Swiss cheese: each one can fail, and the holes must not line up.</p>
+      <ul>
+        <li>The identity that authors a change never reviews or releases it, and an agent never reviews its own output.</li>
+        <li>Every irreversible action is preceded by human approval.</li>
+        <li>No path reaches merge or deploy without the gate its risk tier requires, and an agent sees only the actions its current workflow state allows.</li>
+        <li>Loop, iteration and cost limits always escalate to a person instead of running on.</li>
+        <li>Sandboxes hold no production credentials and reach only approved model endpoints.</li>
+        <li>Agents propose memory; a person approves, edits or deletes it. Untrusted agents cannot write to memory at all.</li>
+        <li>Read-heavy work fans out across subagents, but every change has exactly one writer in its own workspace.</li>
+      </ul>
+
+      <h3>The metrics</h3>
+      <p>The north-star measure is the fraction of all accepted work that an agent performed and a gate accepted: it rises only when agents do more <em>and</em> the gates still say yes. Around it sit the operational dials: how often a person has to intervene, the rework ratio, the time from intake to spec, to design, to tasks; lead and cycle time; incident frequency and recovery; the decay rate of the knowledge base; the fully loaded cost per step and per gate. Two rules keep the numbers honest. Measurement is owned outside the team that builds the factory. And a readiness ladder gates autonomy itself: a repository earns agent autonomy by being documented and standardised first, so autonomy is never read into a codebase that is not ready for it.</p>
+
+      <h3>Kiro, mapped to the planes</h3>
+      <p>The bridge between the reference architecture and this case study is direct: Kiro is the five planes at solo scale.</p>
+      <div class="tablewrap">
+        <table>
+          <tr><th>Plane</th><th>In Kiro, on this product</th></tr>
+          <tr><td>Control</td><td>The conductor, the work ledger and the spec workflow: work enters as items, advances through requirements, design and tasks, and stops at every gate for me.</td></tr>
+          <tr><td>Execution</td><td>Worker sessions, one per item, in isolated worktrees, with locks on shared hardware and a stop-and-report rule when an approval is missing.</td></tr>
+          <tr><td>Knowledge</td><td>Steering files, skills, the knowledge graph and the three-way memory store, with me as the curation queue.</td></tr>
+          <tr><td>Governance</td><td>Independent reviewer agents, Design Critique, author-never-merges, and no agent push to <code>main</code>.</td></tr>
+          <tr><td>Evidence</td><td>The board and the ledger record every claim and its check; test results are pinned to the commit they ran on; reviews land on the pull request itself.</td></tr>
+        </table>
+      </div>
+      <p>The difference between this setup and the organisational one is scale, not kind. Where the reference architecture staffs a measurement function and a curation queue, here both are me. That substitution is exactly what the experiment was designed to expose: every role the solo factory collapses into one person is a role the organisational factory must name, staff and measure. You learn that by running the factory, not by reading about it.</p>
 
       <h2 id="takeaway">Takeaways</h2>
       <p>Three, each arguable.</p>
