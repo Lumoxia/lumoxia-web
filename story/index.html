@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The harness matters more than the model</title>
-  <meta name="description" content="AWS Kiro as an AI software factory: spec gates, steering, specialised Bots, curated memory and independent review. One engineer, five weeks from first commit to two app stores. By Giorgio Orsi." />
+  <title>The harness and the knowledge matter more than the model</title>
+  <meta name="description" content="AWS Kiro as an AI software factory: the harness that structures the work and the knowledge that compounds it. One engineer, five weeks from first commit to two app stores. By Giorgio Orsi." />
   <meta name="theme-color" content="#0d0b10" />
   <link rel="canonical" href="https://lumoxia.art/story/" />
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml" />
@@ -60,7 +60,7 @@
     .ghost { width: 64px; height: 64px; margin-bottom: 18px; animation: bob 5s ease-in-out infinite; }
     @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
     .eyebrow { color: var(--violet-soft); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.8rem; margin: 0 0 10px; }
-    h1 { font-size: clamp(2rem, 6.5vw, 3.4rem); line-height: 1.1; margin: 0 0 16px; letter-spacing: -0.02em; max-width: 18ch; }
+    h1 { font-size: clamp(2rem, 6.5vw, 3.4rem); line-height: 1.1; margin: 0 0 16px; letter-spacing: -0.02em; max-width: 24ch; }
     .lede { font-size: clamp(1.1rem, 2.6vw, 1.3rem); color: var(--muted); max-width: 40em; margin: 0 0 20px; }
     .meta { color: var(--muted); font-size: 0.9rem; margin: 0; }
     .meta strong { color: var(--ink); }
@@ -143,7 +143,7 @@
           <ellipse cx="40" cy="28" rx="4" ry="6" fill="#0d0b10"/>
         </svg>
         <p class="eyebrow">Engineering notes</p>
-        <h1>The harness matters more than the model</h1>
+        <h1>The harness and the knowledge matter more than the model</h1>
         <p class="lede">AWS Kiro is an AI software factory: spec gates, steering, specialised Bots, curated memory and independent review, run here by one engineer. In five weeks it took the Royal Game of Ur from first commit to approved apps on the App Store and Google Play, in sixteen languages, with its own soundtrack. This page is how.</p>
         <p class="lede">The project is deliberate. By day I am VP of Engineering at ComplyAdvantage; on nights and weekends I ran this experiment personally, on a real product with real store submissions, because an executive who wants an organisation to adopt the factory pattern should first learn, hands on, what the pattern demands. Lumoxia.Art is the laboratory. The factory is the point.</p>
         <p class="meta"><strong>Giorgio Orsi</strong>, 5 December 2026</p>
@@ -152,8 +152,8 @@
 
     <article>
       <h2 id="claim">The claim</h2>
-      <p class="thesis">Swap the model under this setup and the output barely changes. Remove the harness around it and nothing ships. The harness is the system of record for judgement: what needs my approval, what gets reviewed by whom, what a past mistake taught, what counts as done. Models churn every few months. The harness compounds.</p>
-      <p>Here is the argument. A frontier model can write any individual function I needed; raw code generation was never the bottleneck. The bottleneck is process: keeping an agent on the agreed spec, keeping reviewers independent of authors, keeping every claim of "done" checked, keeping corrections alive after the chat ends. Those are system problems, and the system is the harness: Kiro's spec workflow, steering files, Bots, skills, conductor, work ledger, memory and review agents, configured and curated by me.</p>
+      <p class="thesis">Swap the model under this setup and the output barely changes. Remove the harness around it and nothing ships. Wipe the knowledge and it ships at day-one speed again. The harness is the structure of judgement: gates, Bots, skills, guardrails, what counts as done. The knowledge is what the factory has learned: facts, lessons, experiences, curated. Models churn every few months. The harness is built once. The knowledge compounds.</p>
+      <p>Here is the argument. A frontier model can write any individual function I needed; raw code generation was never the bottleneck. The bottleneck is process: keeping an agent on the agreed spec, keeping reviewers independent of authors, keeping every claim of "done" checked, keeping corrections alive after the chat ends. Those are system problems, and the system has two legs. The harness is the structure: Kiro's spec workflow, Bots, skills, conductor, work ledger and review agents. The knowledge is what accumulates inside it: steering files, memory facts, lessons, experiences and the knowledge graph, curated by me.</p>
       <p>This is also why the economics work for one engineer. The expensive part of software is not typing; it is coordination, review and remembering. The harness does the coordination and the remembering mechanically, so I spend my time on the two things it cannot do: decide and sign off.</p>
 
       <h2 id="proof">The proof</h2>
@@ -338,10 +338,16 @@
       <h2 id="takeaway">Takeaways</h2>
       <p>Three, each arguable.</p>
       <ul>
-        <li><strong>Buy the model, build the harness.</strong> The model is a commodity on a fast depreciation curve. The harness encodes your judgement and survives every model swap. Effort spent there compounds; effort spent prompt-tuning a specific model does not.</li>
+        <li><strong>Buy the model, build the harness, grow the knowledge.</strong> The model is a commodity on a fast depreciation curve. The harness encodes your judgement and survives every model swap; the knowledge it accumulates is what gets faster with use. Effort spent there compounds; effort spent prompt-tuning a specific model does not.</li>
         <li><strong>Generation is cheap; verification is the product.</strong> Every mechanism on this page that earned its keep is a checking mechanism: approval gates, independent reviewers, a critique tool that looks at pixels, a ledger that treats "done" as a claim. An agent setup with more generators than checkers is a demo.</li>
         <li><strong>Treat corrections as code.</strong> A correction that lives in a chat dies with the chat. A correction in a steering file, a skill or a lesson store is a patch applied to every future session. The difference between those two is the difference between using agents and running a factory.</li>
       </ul>
+
+      <h2 id="asset">The compounding asset</h2>
+      <p>The model is rented. The harness is built once. The knowledge is the only part that compounds. Every correction becomes a lesson the next session loads; every run becomes experience; curation keeps the store sharp, because a memory that lies is worse than none. The counters on the Memory screen above (1,069 facts, 154 lessons, 1,322 experiences) are not a statistic. They are the factory's balance sheet.</p>
+      <p>A factory that forgets relearns at full price, every day, forever. A factory that remembers gets faster every week on the same model and the same prompts: the emulator protocol it learned in October still holds in December, the spec-skip correction from one Welsh session now binds every session, and the glossary rule one agent refused to break was written by another. None of that is in any model. All of it is in the store.</p>
+      <p>Which is the real shift in the job. Month by month I write less code and curate more knowledge: accept this lesson, delete that stale fact, tighten that steering rule. The code is the factory's output. What the factory knows is its edge, and it is the one asset nobody else can rent.</p>
+
       <p><a href="../index.html#game">See the game</a> or <a href="../index.html#music">listen to the music</a>.</p>
     </article>
   </main>
