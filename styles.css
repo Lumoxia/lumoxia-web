@@ -276,7 +276,7 @@ section { padding: 72px 0; }
   border-top: 1px solid rgba(201, 146, 47, 0.2);
   border-bottom: 1px solid rgba(201, 146, 47, 0.2);
 }
-.cta-band h2 { font-family: var(--serif); letter-spacing: 2px; font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0 0 14px; }
+.cta-band h2 { font-family: var(--serif); letter-spacing: 2px; font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0 0 28px; }
 
 /* ---- Footer ---- */
 .site-footer {

@@ -25,8 +25,9 @@ OLD_DATES = {"en": "25 October 2026", "fr": "25 octobre 2026", "es": "25 de octu
 # The home page wording before the App Store link: the English strings that were reworded (for the unchanged-text
 # test) and, per language, the old eyebrow and Contact heading (for the no-coming-soon-for-iOS test).
 OLD_STORE_EN = {"game.now": "Coming soon", "game.eyebrow": "First app, coming soon",
-                "contact.h": "{app:title} is coming soon",
-                "contact.lead": "It is not in the App Store or on Google Play yet. Follow the work on GitHub."}
+                "contact.h": "{app:title} is coming soon"}
+# The Contact lead sentence that stood above the buttons before it was removed.
+OLD_CONTACT_LEAD = "It is not in the App Store or on Google Play yet. Follow the work on GitHub."
 # The two visible items of the "Coming soon, to iOS and Android" pill that stood under the App Store badge.
 OLD_PILL = ["Coming soon", "to iOS and Android"]
 # The Android sentence the Contact lead carried before the Google Play link, per language (captured from HEAD).
@@ -343,14 +344,20 @@ class Generated(unittest.TestCase):
                  ("support", "royal-game-of-ur/support/index.html")]
         for name, rel in pairs:
             before = visible((BEFORE / PAGES[name]).read_text("utf-8"))
-            after = visible(self.out[rel])
+            page = self.out[rel]
+            if name == "index":
+                # the Instagram and X footer links, removed by exact href together with their separator
+                for url in ("https://www.instagram.com/lumoxia.art/", "https://x.com/lumoxia_art"):
+                    page, n = re.subn(r'\s*&middot;\s*<a href="%s"[^>]*>[^<]*</a>' % re.escape(url), "", page)
+                    self.assertEqual(n, 1, url)
+            after = visible(page)
             if name == "index":
                 # the intended additions: Music section with the album links, Patreon button and footer link
                 en = self.site.strings["en"]
                 album = lambda t: t.replace("{{album}}", build.ALBUM_TITLE)
                 added = [html.unescape(album(en[k])) for k in ("nav.music", "music.h", "music.p1", "music.p2",
                                                                "music.links.label", "footer.music",
-                                                               "contact.patreon", "contact.patreon.btn", "footer.patreon")]
+                                                               "footer.patreon")]
                 added.append(build.ALBUM_TITLE)
                 added += [album(en["music.link"]).replace("{service}", s["name"]) for s in build.MUSIC_SERVICES]
                 cleaned = []
@@ -380,14 +387,16 @@ class Generated(unittest.TestCase):
             i = after.index(en["footer.age"])
             self.assertGreater(i, 0, name)
             after = after[:i] + after[i + 1:]
-            self.assertEqual(after[i - 1][-1:], "\u00b7", name)
-            after[i - 1] = after[i - 1][:-1].rstrip()
-            if not after[i - 1]:
-                after.pop(i - 1)
+            if name != "index":  # on the home page the legal links start their own row, with no separator before
+                self.assertEqual(after[i - 1][-1:], "\u00b7", name)
+                after[i - 1] = after[i - 1][:-1].rstrip()
+                if not after[i - 1]:
+                    after.pop(i - 1)
             after = self.undo_iap_changes(after, name)
             if name == "index":
                 after = self.undo_store_changes(after)
                 before = remove_run(before, OLD_PILL)  # the "Coming soon, to iOS and Android" pill is gone
+                before = remove_run(before, [OLD_CONTACT_LEAD])  # the Contact lead sentence is gone
             if name == "privacy":
                 # the one intended addition: the "This website" section
                 i = after.index("This website")
@@ -454,7 +463,7 @@ class Generated(unittest.TestCase):
             self.assertLess(text.index('id="music"'), text.index('id="founder"'), l["code"])
             self.assertIn('href="#music"', text, l["code"])
             links = re.findall(r'<a [^>]*href="https://www\.patreon\.com/[^"]*"[^>]*>', text)
-            self.assertEqual(len(links), 2, l["code"])  # contact button, footer link
+            self.assertEqual(len(links), 1, l["code"])  # footer link only
             for a in links:
                 self.assertIn('href="https://www.patreon.com/lumoxia_art"', a)
                 self.assertIn('target="_blank"', a)
@@ -475,6 +484,39 @@ class Generated(unittest.TestCase):
             row = re.search(r'<div class="cta"[^>]*>', contact)
             self.assertIsNotNone(row, l["code"])
             self.assertNotIn("style=", row.group(0), l["code"])
+
+    def test_contact_band_has_only_github_and_footer_has_secondary_links(self):
+        for l in self.langs:
+            code = l["code"]
+            strings = self.site.strings[code]
+            for key in ("contact.lead", "contact.patreon", "contact.patreon.btn"):
+                self.assertNotIn(key, strings, code + key)
+            prefix = "" if code == "en" else code + "/"
+            text = self.out[prefix + "index.html"]
+            band = text[text.index('id="contact"'):text.index("</section>", text.index('id="contact"'))]
+            self.assertEqual(band.count('class="btn'), 1, code)
+            self.assertIn("github.com/Lumoxia", band, code)
+            self.assertNotIn("patreon.com", band, code)
+            footer = text[text.index('<footer'):]
+            links = re.findall(r'<a href="([^"]+)"[^>]*>([^<]*)</a>', footer)
+            hrefs = [h for h, _ in links]
+            order = ["https://github.com/Lumoxia", build.PATREON_URL, "https://www.instagram.com/lumoxia.art/",
+                     "https://x.com/lumoxia_art"]
+            self.assertEqual([hrefs.index(h) for h in order], sorted(hrefs.index(h) for h in order), code)
+            box = re.search(r'<div class="footer-links">(.*?)</div>', footer, re.S)
+            self.assertIsNotNone(box, code)
+            social = re.search(r'<p class="footer-social">(.*?)</p>', box.group(1), re.S)
+            legal = re.search(r'<p class="footer-legal">(.*?)</p>', box.group(1), re.S)
+            self.assertIsNotNone(social, code)
+            self.assertIsNotNone(legal, code)
+            self.assertEqual(re.findall(r'href="([^"]+)"', social.group(1)),
+                             ["https://lumoxia.art", "https://github.com/Lumoxia", build.PATREON_URL,
+                              "https://www.instagram.com/lumoxia.art/", "https://x.com/lumoxia_art"], code)
+            self.assertEqual([h.split("/")[-2] for h in re.findall(r'href="([^"]+)"', legal.group(1))],
+                             ["age-suitability", "terms"], code)
+            for url, label in (("https://www.instagram.com/lumoxia.art/", "Instagram"), ("https://x.com/lumoxia_art", "X")):
+                self.assertIn(f'<a href="{url}" target="_blank" rel="noopener" aria-label="Lumoxia on {label}">{label}</a>',
+                              footer, code)
 
     def test_cta_rows_are_centred(self):
         css = (ROOT / "styles.css").read_text()
@@ -636,7 +678,7 @@ class Generated(unittest.TestCase):
             app = self.site.app[code]
             for old in OLD_COMING_SOON[code]:
                 self.assertNotIn(html.escape(old.replace("{app:title}", app["title"]), quote=False), text, code)
-            self.assertNotIn(OLD_ANDROID_SENTENCE[code], strings["contact.lead"], code)
+            self.assertNotIn("contact.lead", strings, code)
             self.assertNotIn(html.escape(OLD_ANDROID_SENTENCE[code], quote=False), text, code)
             now = html.escape(strings["game.now"], quote=False)
             self.assertEqual(text.count(f'<span class="ribbon">{now}</span>'), 1, code)
@@ -650,7 +692,6 @@ class Generated(unittest.TestCase):
         self.assertEqual(en["game.now"], "Now on iOS and Android")
         self.assertEqual(en["game.eyebrow"], "First app, out now on iOS and Android")
         self.assertEqual(en["contact.h"], "{app:title} is on the App Store and Google Play")
-        self.assertEqual(en["contact.lead"], "Follow the work on GitHub.")
         self.assertEqual(en["game.play.link"], "Get {app:title} on Google Play")
         for l in self.langs:
             strings = self.site.strings[l["code"]]
