@@ -25,8 +25,9 @@ OLD_DATES = {"en": "25 October 2026", "fr": "25 octobre 2026", "es": "25 de octu
 # The home page wording before the App Store link: the English strings that were reworded (for the unchanged-text
 # test) and, per language, the old eyebrow and Contact heading (for the no-coming-soon-for-iOS test).
 OLD_STORE_EN = {"game.now": "Coming soon", "game.eyebrow": "First app, coming soon",
-                "contact.h": "{app:title} is coming soon",
-                "contact.lead": "It is not in the App Store or on Google Play yet. Follow the work on GitHub."}
+                "contact.h": "{app:title} is coming soon"}
+# The Contact lead sentence that stood above the buttons before it was removed.
+OLD_CONTACT_LEAD = "It is not in the App Store or on Google Play yet. Follow the work on GitHub."
 # The two visible items of the "Coming soon, to iOS and Android" pill that stood under the App Store badge.
 OLD_PILL = ["Coming soon", "to iOS and Android"]
 # The Android sentence the Contact lead carried before the Google Play link, per language (captured from HEAD).
@@ -350,7 +351,7 @@ class Generated(unittest.TestCase):
                 album = lambda t: t.replace("{{album}}", build.ALBUM_TITLE)
                 added = [html.unescape(album(en[k])) for k in ("nav.music", "music.h", "music.p1", "music.p2",
                                                                "music.links.label", "footer.music",
-                                                               "contact.patreon", "contact.patreon.btn", "footer.patreon")]
+                                                               "contact.patreon.btn", "footer.patreon")]
                 added.append(build.ALBUM_TITLE)
                 added += [album(en["music.link"]).replace("{service}", s["name"]) for s in build.MUSIC_SERVICES]
                 cleaned = []
@@ -388,6 +389,7 @@ class Generated(unittest.TestCase):
             if name == "index":
                 after = self.undo_store_changes(after)
                 before = remove_run(before, OLD_PILL)  # the "Coming soon, to iOS and Android" pill is gone
+                before = remove_run(before, [OLD_CONTACT_LEAD])  # the Contact lead sentence is gone
             if name == "privacy":
                 # the one intended addition: the "This website" section
                 i = after.index("This website")
@@ -636,7 +638,7 @@ class Generated(unittest.TestCase):
             app = self.site.app[code]
             for old in OLD_COMING_SOON[code]:
                 self.assertNotIn(html.escape(old.replace("{app:title}", app["title"]), quote=False), text, code)
-            self.assertNotIn(OLD_ANDROID_SENTENCE[code], strings["contact.lead"], code)
+            self.assertNotIn("contact.lead", strings, code)
             self.assertNotIn(html.escape(OLD_ANDROID_SENTENCE[code], quote=False), text, code)
             now = html.escape(strings["game.now"], quote=False)
             self.assertEqual(text.count(f'<span class="ribbon">{now}</span>'), 1, code)
@@ -650,7 +652,6 @@ class Generated(unittest.TestCase):
         self.assertEqual(en["game.now"], "Now on iOS and Android")
         self.assertEqual(en["game.eyebrow"], "First app, out now on iOS and Android")
         self.assertEqual(en["contact.h"], "{app:title} is on the App Store and Google Play")
-        self.assertEqual(en["contact.lead"], "Follow the work on GitHub.")
         self.assertEqual(en["game.play.link"], "Get {app:title} on Google Play")
         for l in self.langs:
             strings = self.site.strings[l["code"]]

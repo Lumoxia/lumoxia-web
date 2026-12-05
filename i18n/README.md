@@ -41,7 +41,7 @@ The Terms of Service page uses `meta.terms.*`, `terms.*`, `nav.terms` and `foote
 
 The store badges in the game section use `game.now` (the ribbon on the phone, which names iOS and Android), `game.store.link` and `game.play.link` (the accessible names of the App Store and Google Play badge links, keeping `{app:title}`) and, around them, `game.eyebrow`. The Contact band names both stores in `contact.h`. "iOS", "Android", "App Store" and "Google Play" stay in Latin script. The listing URLs and the badge files are in `scripts/build.py`, `assets/badges/app-store/` and `assets/badges/google-play/`.
 
-The Music section uses `nav.music` and `music.*`; the Patreon links use `contact.patreon`, `contact.patreon.btn` and `footer.patreon`. "Patreon" is not translated. The URL itself is not in the strings: it is the `{{patreon}}` token. The album's service links are built by `scripts/build.py`: `music.link` is the accessible name of each link and must keep `{{album}}` and `{service}` (replaced by the album title and the service name, neither translated). `footer.music` is the vendors' credit line and stays in English.
+The Music section uses `nav.music` and `music.*`; the Patreon links use `contact.patreon.btn` and `footer.patreon`. "Patreon" is not translated. The URL itself is not in the strings: it is the `{{patreon}}` token. The album's service links are built by `scripts/build.py`: `music.link` is the accessible name of each link and must keep `{{album}}` and `{service}` (replaced by the album title and the service name, neither translated). `footer.music` is the vendors' credit line and stays in English.
 
 To refresh `app-terms.json` after the app's strings change:
 `python3 scripts/sync_app_terms.py --app-repo ../royalgameofurl_mobile_app`.
