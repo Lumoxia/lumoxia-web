@@ -78,6 +78,7 @@ a:hover { color: var(--gold-500); }
 .nav-links { display: flex; gap: 22px; align-items: center; }
 .nav-links a { color: var(--muted); font-weight: 500; font-size: 0.95rem; }
 .nav-links a:hover { color: var(--ink); }
+.nav-menu { display: none; margin-inline-start: auto; } /* shown by the narrow-screen block below */
 
 /* ---- Buttons ---- */
 .btn {
@@ -408,7 +409,6 @@ section { padding: 72px 0; }
 }
 
 /* ---- Section menu (narrow screens only: replaces .nav-links; a details element, so it needs no script) ---- */
-.nav-menu { display: none; margin-inline-start: auto; }
 .nav-menu-button {
   list-style: none;
   display: grid;

@@ -544,7 +544,10 @@ class Generated(unittest.TestCase):
 
     def test_nav_menu_styles(self):
         css = (ROOT / "styles.css").read_text()
-        self.assertRegex(css, r"(?m)^\.nav-menu \{ display: none;")
+        base = re.search(r"(?m)^\.nav-menu \{ display: none;", css)
+        self.assertIsNotNone(base)
+        # same specificity as the narrow rule, so the base rule must come first or it would win
+        self.assertLess(base.start(), css.index("@media (max-width: 760px)"))
         narrow = css[css.index("@media (max-width: 760px)"):]
         narrow = narrow[:narrow.index("\n}\n")]
         self.assertIn(".nav-links { display: none; }", narrow)
