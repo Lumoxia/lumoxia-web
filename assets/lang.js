@@ -25,6 +25,13 @@
     if (langMenu) langMenu.addEventListener('toggle', function () {
       if (langMenu.hasAttribute('open')) closeNav(false);
     });
+    // widening past the breakpoint hides the menu; close it so it is not still open when the screen narrows again
+    if (window.matchMedia) {
+      var wide = window.matchMedia('(min-width: 761px)');
+      var onWide = function (e) { if (e.matches) closeNav(false); };
+      if (wide.addEventListener) wide.addEventListener('change', onWide);
+      else if (wide.addListener) wide.addListener(onWide);
+    }
     Array.prototype.forEach.call(navLinks, function (a) {
       a.addEventListener('click', function () { closeNav(false); });
     });
