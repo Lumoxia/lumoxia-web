@@ -10,6 +10,7 @@
   "meta.age.title": "Adaptation à l’âge | {app:title} | Lumoxia",
   "meta.age.description": "Ce que contient et ne contient pas {app:title}, pour vous aider à décider si le jeu convient à votre enfant.",
   "nav.home": "Accueil Lumoxia",
+  "nav.menu": "Menu",
   "brand.emblem": "Emblème de Lumoxia",
   "nav.mission": "Mission",
   "nav.game": "{app:title}",

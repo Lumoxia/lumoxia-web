@@ -10,6 +10,7 @@
   "meta.age.title": "Yaş Uygunluğu | {app:title} | Lumoxia",
   "meta.age.description": "{app:title} içinde neler olduğu ve neler olmadığı, çocuğunuza uygun olup olmadığına karar vermenize yardımcı olmak için.",
   "nav.home": "Lumoxia ana sayfa",
+  "nav.menu": "Menü",
   "brand.emblem": "Lumoxia amblemi",
   "nav.mission": "Amaç",
   "nav.game": "{app:title}",

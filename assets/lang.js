@@ -5,6 +5,43 @@
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
+  // The section menu (narrow screens) is a details element like the language menu; this keeps one open at a time,
+  // closes it when a link is chosen and mirrors its state for assistive technology.
+  var navMenu = document.querySelector('[data-nav-menu]');
+  if (navMenu) {
+    var navButton = navMenu.querySelector('summary');
+    var navLinks = navMenu.querySelectorAll('a');
+    var langMenu = document.querySelector('[data-lang-menu]');
+    var closeNav = function (refocus) {
+      navMenu.removeAttribute('open');
+      if (refocus) navButton.focus();
+    };
+    navButton.setAttribute('aria-expanded', 'false');
+    navMenu.addEventListener('toggle', function () {
+      var open = navMenu.hasAttribute('open');
+      navButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open && langMenu) langMenu.removeAttribute('open');
+    });
+    if (langMenu) langMenu.addEventListener('toggle', function () {
+      if (langMenu.hasAttribute('open')) closeNav(false);
+    });
+    Array.prototype.forEach.call(navLinks, function (a) {
+      a.addEventListener('click', function () { closeNav(false); });
+    });
+    document.addEventListener('click', function (e) {
+      if (navMenu.hasAttribute('open') && !navMenu.contains(e.target)) closeNav(false);
+    });
+    navMenu.addEventListener('focusout', function (e) {
+      if (navMenu.hasAttribute('open') && e.relatedTarget && !navMenu.contains(e.relatedTarget)) closeNav(false);
+    });
+    navMenu.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && navMenu.hasAttribute('open')) {
+        e.preventDefault();
+        closeNav(true);
+      }
+    });
+  }
+
   var menu = document.querySelector('[data-lang-menu]');
   if (!menu) return;
   var button = menu.querySelector('summary');
