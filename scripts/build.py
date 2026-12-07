@@ -285,7 +285,10 @@ class Site:
 
     @staticmethod
     def add_navmenu(page, label):
-        """Add the narrow-screen section menu after the inline links, built from the same anchors so they cannot drift."""
+        """Add the narrow-screen section menu after the inline links, built from the same anchors so they cannot drift.
+
+        Assumes the nav-links div holds only flat anchors (no nested elements): the first closing div ends it.
+        test_narrow_screen_section_menu compares both href lists on every page."""
         def sub(m):
             items = "\n".join(f"          <li>{a}</li>" for a in re.findall(r"<a [^>]*>.*?</a>", m.group(2)))
             label_attr = html.escape(label, quote=True)

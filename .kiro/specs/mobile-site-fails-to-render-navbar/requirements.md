@@ -1,6 +1,6 @@
 # Requirements: Mobile site fails to render the navbar
 
-**Status: requirements drafted from the EARS list posted on GitHub issue #31 (Lumoxia/lumoxia-web). Awaiting owner approval.**
+**Status: requirements drafted from the EARS list posted on GitHub issue #31 (Lumoxia/lumoxia-web). Approved by the owner.**
 
 ## Problem
 
