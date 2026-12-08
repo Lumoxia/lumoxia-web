@@ -344,7 +344,8 @@ class Generated(unittest.TestCase):
                  ("support", "royal-game-of-ur/support/index.html")]
         for name, rel in pairs:
             before = visible((BEFORE / PAGES[name]).read_text("utf-8"))
-            page = self.out[rel]
+            # the narrow-screen section menu repeats the inline links; it is checked in test_narrow_screen_section_menu
+            page = re.sub(r'\s*<details class="nav-menu".*?</details>', "", self.out[rel], flags=re.S)
             if name == "index":
                 # the Instagram and X footer links, removed by exact href together with their separator
                 for url in ("https://www.instagram.com/lumoxia.art/", "https://x.com/lumoxia_art"):
@@ -525,6 +526,32 @@ class Generated(unittest.TestCase):
         self.assertIsNotNone(rule, "no bare .cta rule in styles.css")
         self.assertIn("justify-content: center", rule.group(2))
         self.assertNotRegex(css, r"\.(hero|cta-band) \.cta\b")
+
+    def test_narrow_screen_section_menu(self):
+        for l in self.langs:
+            prefix = "" if l["code"] == "en" else l["code"] + "/"
+            label = html.escape(self.site.strings[l["code"]]["nav.menu"], quote=True)
+            for rel in ("index.html", "royal-game-of-ur/privacy/index.html", "royal-game-of-ur/support/index.html",
+                        AGE + "index.html", TERMS + "index.html"):
+                text = self.out[prefix + rel]
+                where = prefix + rel
+                self.assertEqual(text.count("data-nav-menu"), 1, where)
+                inline = re.search(r'<div class="nav-links">(.*?)</div>', text, re.S).group(1)
+                menu = re.search(r'<details class="nav-menu" data-nav-menu>(.*?)</details>', text, re.S).group(1)
+                self.assertEqual(re.findall(r'href="([^"]*)"', menu), re.findall(r'href="([^"]*)"', inline), where)
+                self.assertIn(f'aria-label="{label}"', menu, where)
+                self.assertNotIn("style=", menu, where)
+
+    def test_nav_menu_styles(self):
+        css = (ROOT / "styles.css").read_text()
+        base = re.search(r"(?m)^\.nav-menu \{ display: none;", css)
+        self.assertIsNotNone(base)
+        # same specificity as the narrow rule, so the base rule must come first or it would win
+        self.assertLess(base.start(), css.index("@media (max-width: 760px)"))
+        narrow = css[css.index("@media (max-width: 760px)"):]
+        narrow = narrow[:narrow.index("\n}\n")]
+        self.assertIn(".nav-links { display: none; }", narrow)
+        self.assertIn(".nav-menu { display: block; }", narrow)
 
     def music_section(self, code):
         prefix = "" if code == "en" else code + "/"

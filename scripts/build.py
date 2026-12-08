@@ -194,6 +194,7 @@ class Site:
         strings = dict(self.strings[code])
         ctx = Context(strings=strings, app=app, simple=simple, partials=self.partials)
         out = expand(self.templates[page], ctx)
+        out = self.add_navmenu(out, strings["nav.menu"])
         out = out.replace("\n\n\n", "\n\n")
         out = re.sub(r"\n[ \t]*\n(?=</head>)", "\n", out)
         first, rest = out.split("\n", 1)
@@ -281,6 +282,24 @@ class Site:
             "    if (r.target && r.target !== 'en') location.replace('/' + r.target + location.pathname + location.hash);\n"
             "  })();\n"
             "  </script>")
+
+    @staticmethod
+    def add_navmenu(page, label):
+        """Add the narrow-screen section menu after the inline links, built from the same anchors so they cannot drift.
+
+        Assumes the nav-links div holds only flat anchors (no nested elements): the first closing div ends it.
+        test_narrow_screen_section_menu compares both href lists on every page."""
+        def sub(m):
+            items = "\n".join(f"          <li>{a}</li>" for a in re.findall(r"<a [^>]*>.*?</a>", m.group(2)))
+            label_attr = html.escape(label, quote=True)
+            menu = ('      <details class="nav-menu" data-nav-menu>\n'
+                    f'        <summary class="nav-menu-button" aria-label="{label_attr}" title="{label_attr}"><span class="nav-menu-icon" aria-hidden="true"></span></summary>\n'
+                    '        <ul class="nav-menu-list">\n' + items + "\n        </ul>\n      </details>")
+            return m.group(0) + "\n" + menu
+        out, n = re.subn(r'(<div class="nav-links">)(.*?)(</div>)', sub, page, count=1, flags=re.S)
+        if n != 1:
+            raise BuildError("page has no nav-links block")
+        return out
 
     def langmenu(self, code, addr, button):
         current = self.lang(code)

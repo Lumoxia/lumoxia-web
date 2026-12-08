@@ -10,6 +10,7 @@
   "meta.age.title": "适龄说明 | {app:title} | Lumoxia",
   "meta.age.description": "{app:title} 包含什么、不包含什么，帮助您判断是否适合您的孩子。",
   "nav.home": "Lumoxia 首页",
+  "nav.menu": "菜单",
   "brand.emblem": "Lumoxia 徽标",
   "nav.mission": "理念",
   "nav.game": "{app:title}",

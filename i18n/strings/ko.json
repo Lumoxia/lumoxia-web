@@ -10,6 +10,7 @@
   "meta.age.title": "연령 적합성 | {app:title} | Lumoxia",
   "meta.age.description": "{app:title}에 들어 있는 것과 없는 것을 알려 드립니다. 자녀에게 맞는지 판단하는 데 도움이 되도록 했습니다.",
   "nav.home": "Lumoxia 홈",
+  "nav.menu": "메뉴",
   "brand.emblem": "Lumoxia 엠블럼",
   "nav.mission": "철학",
   "nav.game": "{app:title}",
